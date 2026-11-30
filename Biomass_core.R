@@ -14,7 +14,7 @@ defineModule(sim, list(
     person("Jean", "Marchal", email = "jean.d.marchal@gmail.com", role = "ctb")
   ),
   childModules = character(0),
-  version = list(Biomass_core = numeric_version("2.1.0.9003")),
+  version = list(Biomass_core = numeric_version("2.1.0.9004")),
   timeframe = as.POSIXlt(c(NA, NA)),
   timeunit = "year",
   citation = list("citation.bib"),
@@ -22,8 +22,8 @@ defineModule(sim, list(
   loadOrder = list(after = c("Biomass_speciesParameters")),
   reqdPkgs = list("arrow", "assertthat", "cli", "compiler", "curl", "data.table",
                   "dplyr", "fpCompare", "ggalluvial", "ggplot2", "ggrepel", "googledrive", "grid",
-                  "httr", "httr2", "lme4", "parallel", "purrr", "quickPlot (>= 1.0.2.9003)", "Rcpp",
-                  "R.utils", "Require", "scales", "terra", "tidyr", "tidyterra", "viridis",
+                  "httr", "httr2", "lme4", "parallel", "purrr", "quickPlot (>= 1.0.2.9003)", "ragg",
+                  "Rcpp", "R.utils", "Require", "scales", "terra", "tidyr", "tidyterra", "viridis",
                   "reproducible (>= 2.1.0)",
                   "SpaDES.core (>= 2.1.4)", "SpaDES.tools (>= 1.0.0.9001)",
                   "ianmseddy/LandR.CS@development (>= 2.0.0.9002)",
@@ -680,7 +680,8 @@ doEvent.Biomass_core <- function(sim, eventTime, eventType, debug = FALSE) {
           file.path(figurePath(sim), paste0("transition_vegTypeMap_", i, ".png")),
           transition_ggs[[i]],
           width = 12,
-          height = 6
+          height = 6,
+          device = ragg::agg_png
         )
       })
 

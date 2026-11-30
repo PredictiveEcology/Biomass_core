@@ -2,6 +2,7 @@ Known issues: <https://github.com/PredictiveEcology/Biomass_core/issues>
 
 # Biomass_core (development version)
 
+* The vegetation-transition figures (`transition_vegTypeMap_*.png`) are written with `ragg::agg_png()`, named explicitly. `ggsave()` already used `ragg` whenever it was installed, since ggplot2 prefers it over the slower cairo or Xlib `png()` device; naming it means a missing `ragg` now fails instead of quietly falling back. Adds `ragg` to `reqdPkgs`.
 * The README shows the module's events, the objects each reads and writes, and a figure per event, generated from the code (needs SpaDES.core 3.2.1.9068 or later; older versions leave them out).
 * Three optional, off-by-default ways to reduce cohort numbers in long runs; with the defaults (`NA`) nothing changes. Each is one parameter, a vector: the first value is what triggers the behaviour and the others tune it. All options change results; test results will be posted in a comment on the pull request.
   1) `cohortRemoveSuppressed = c(relativeB, minAgeFrac)` removes old cohorts whose B is a tiny fraction of their pixelGroup's B (tested at `c(0.01, 0.75)`).
