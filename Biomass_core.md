@@ -1,6 +1,6 @@
 ---
 title: "LandR _Biomass_core_ Manual"
-date: "Last updated: 2026-11-06"
+date: "Last updated: 2026-12-12"
 output:
   bookdown::html_document2:
     toc: true
@@ -20,37 +20,15 @@ always_allow_html: true
 
 <!-- the following are text references used in captions for LaTeX compatibility -->
 
-(ref:Biomass-core) *Biomass_core*
-
-(ref:Biomass-borealdataPrep) *Biomass_borealDataPrep*
-
 (ref:percent) %
 
-(ref:sufficient-light) *sufficient light*
-
-(ref:Abie-sp) *Abies sp.* (Abie_sp)
-
-(ref:Pinu-sp) *Pinus sp.* (Pinu_sp)
-
-(ref:Pice-eng) *Picea engelmannii* (Pice_eng)
-
-(ref:Pice-gla) *Picea glauca* (Pice_gla)
-
-(ref:Popu-sp) *Populus sp.* (Popu_sp)
-
-(ref:Pseud-men) *Pseudotsuga menziesii* (Pseu_men)
-
-
-
-
-
-[![module-version-Badge](figures/moduleVersionBadge.png)](https://github.com/PredictiveEcology/Biomass_core7cf3cafe9f1e6477282483bc0f410824cf40d583)
+[![module-version-Badge](figures/moduleVersionBadge.png)](https://github.com/PredictiveEcology/Biomass_core6a998a5dbfd610d6d5d69fcfb6e1d1c88efea09b)
 
 [![Issues-badge](figures/issuesBadge.png)](https://github.com/PredictiveEcology/Biomass_core/issues)
 
 #### Authors:
 
-Yong Luo <yluo1@lakeheadu.ca> [aut], Eliot J B McIntire <eliot.mcintire@nrcan-rncan.gc.ca> [aut, cre], Ceres Barros <ceres.barros@ubc.ca> [aut], Alex M. Chubaty <achubaty@for-cast.ca> [aut], Ian Eddy <ian.eddy@nrcan-rncan.gc.ca> [ctb], Jean Marchal <jean.d.marchal@gmail.com> [ctb]
+Yong Luo <yluo1@lakeheadu.ca> \[aut\], Eliot J B McIntire <eliot.mcintire@nrcan-rncan.gc.ca> \[aut, cre\], Ceres Barros <ceres.barros@ubc.ca> \[aut\], Alex M. Chubaty <achubaty@for-cast.ca> \[aut\], Ian Eddy <ian.eddy@nrcan-rncan.gc.ca> \[ctb\], Jean Marchal <jean.d.marchal@gmail.com> \[ctb\]
 <!-- ideally separate authors with new lines, '\n' not working -->
 
 **This documentation is work in progress. Potential discrepancies and omissions
@@ -61,37 +39,38 @@ link above.**
 
 ### Quick links
 
--   [General functioning](#general-functioning)
+- [General functioning](#general-functioning)
 
--   [List of input objects](#inputs-list)
+- [List of input objects](#inputs-list)
 
--   [List of parameters](#params-list)
+- [List of parameters](#params-list)
 
--   [List of outputs](#outputs-list)
+- [List of outputs](#outputs-list)
 
--   [Simulation flow and module events](#sim-flow)
+- [Simulation flow and module events](#sim-flow)
 
 ### Summary
 
 LandR *Biomass_core* (hereafter *Biomass_core*) is the core forest succession
-simulation module of the LandR ecosystem of `SpaDES` modules [see
-@ChubatyMcIntire2019]. It simulates tree cohort ageing, growth, mortality and
+simulation module of the LandR ecosystem of `SpaDES` modules (see [Chubaty & McIntire 2019](#ref-ChubatyMcIntire2019)). It simulates tree cohort ageing, growth, mortality and
 competition for light resources, as well as seed dispersal (Fig.
-\@ref(fig:fig-Biomass-core)), in a spatially explicit manner and using a yearly
+<a href="#fig:fig-Biomass-core">1</a>), in a spatially explicit manner and using a yearly
 time step. The model is based on the LANDIS-II Biomass Succession Extension
-v.3.2.1 [LBSE, @SchellerMiranda2015], with a few changes (see [Differences
+v.3.2.1 (LBSE, [Scheller & Miranda 2015](#ref-SchellerMiranda2015)), with a few changes (see [Differences
 between *Biomass_core* and LBSE](#biomass-core-vs-lbse)). Nonetheless, the
 essential functioning of the succession model still largely follows its
 LANDIS-II counterpart, and we refer the reader to the corresponding LBSE manual
-[@SchellerMiranda2015] for a detailed reading of the mechanisms implemented in
+([Scheller & Miranda 2015](#ref-SchellerMiranda2015)) for a detailed reading of the mechanisms implemented in
 the model.
 
 <div class="figure" style="text-align: center">
-<img src="figures/Biomass_coreSchematic.png" alt="(ref:Biomass-core) simulates tree cohort growth, mortality, recruitment and dispersal dynamics, as a function of  cohort ageing and competition for light (shading) and space, as well as disturbances like fire (simulated using other modules)." width="80%" />
-<p class="caption">(\#fig:fig-Biomass-core)(ref:Biomass-core) simulates tree cohort growth, mortality, recruitment and dispersal dynamics, as a function of  cohort ageing and competition for light (shading) and space, as well as disturbances like fire (simulated using other modules).</p>
+
+<img src="figures/Biomass_coreSchematic.png" alt="Biomass_core simulates tree cohort growth, mortality, recruitment and dispersal dynamics, as a function of  cohort ageing and competition for light (shading) and space, as well as disturbances like fire (simulated using other modules)." width="80%" />
+<p class="caption"><span id="fig:fig-Biomass-core"></span>Figure 1: <em>Biomass_core</em> simulates tree cohort growth, mortality, recruitment and dispersal dynamics, as a function of cohort ageing and competition for light (shading) and space, as well as disturbances like fire (simulated using other modules).</p>
+
 </div>
 
-### Links to other modules {#links-modules}
+### Links to other modules
 
 *Biomass_core* is intended to be used with data/calibration modules, disturbance
 modules and validation modules, amongst others. The following is a list of the
@@ -105,68 +84,68 @@ linkages.
 
 **Data and calibration modules:**
 
--   [*Biomass_speciesData*](https://github.com/PredictiveEcology/Biomass_speciesData):
-grabs and merges several sources of species cover data, making species
-percent cover ((ref:percent) cover) layers used by other LandR Biomass
-modules. Default source data spans the entire Canadian territory;
+- [*Biomass_speciesData*](https://github.com/PredictiveEcology/Biomass_speciesData):
+  grabs and merges several sources of species cover data, making species
+  percent cover ((ref:percent) cover) layers used by other LandR Biomass
+  modules. Default source data spans the entire Canadian territory;
 
--   [*Biomass_borealDataPrep*](https://github.com/PredictiveEcology/Biomass_borealDataPrep):
-prepares all parameters and inputs (including initial landscape conditions)
-that *Biomass_core* needs to run a realistic simulation. Default
-values/inputs produced are relevant for boreal forests of Western Canada;
+- [*Biomass_borealDataPrep*](https://github.com/PredictiveEcology/Biomass_borealDataPrep):
+  prepares all parameters and inputs (including initial landscape conditions)
+  that *Biomass_core* needs to run a realistic simulation. Default
+  values/inputs produced are relevant for boreal forests of Western Canada;
 
--   [*Biomass_speciesParameters*](https://github.com/PredictiveEcology/Biomass_speciesParameters):
-calibrates four-species level traits using permanent sample plot data (i.e.,
-repeated tree biomass measurements) across Western Canada.
+- [*Biomass_speciesParameters*](https://github.com/PredictiveEcology/Biomass_speciesParameters):
+  calibrates four-species level traits using permanent sample plot data (i.e.,
+  repeated tree biomass measurements) across Western Canada.
 
 **Disturbance-related modules:**
 
--   [*Biomass_regeneration*](https://github.com/PredictiveEcology/Biomass_regeneration):
-simulates cohort biomass responses to stand-replacing fires (as in LBSE),
-including cohort mortality and regeneration through resprouting and/or
-serotiny;
+- [*Biomass_regeneration*](https://github.com/PredictiveEcology/Biomass_regeneration):
+  simulates cohort biomass responses to stand-replacing fires (as in LBSE),
+  including cohort mortality and regeneration through resprouting and/or
+  serotiny;
 
--   [*Biomass_regenerationPM*](https://github.com/PredictiveEcology/Biomass_regenerationPM):
-like *Biomass_regeneration*, but allowing partial mortality. Based on the
-LANDIS-II Dynamic Fuels & Fire System extension [@SturtevantEtAl2018];
+- [*Biomass_regenerationPM*](https://github.com/PredictiveEcology/Biomass_regenerationPM):
+  like *Biomass_regeneration*, but allowing partial mortality. Based on the
+  LANDIS-II Dynamic Fuels & Fire System extension ([Sturtevant *et al.* 2018](#ref-SturtevantEtAl2018));
 
--   *fireSense*: climate- and land-cover-sensitive fire model simulating fire
-ignition, escape and spread processes as a function of climate and
-land-cover. Includes built-in parameterisation of these processes using
-climate, land-cover, fire occurrence and fire perimeter data. Requires using
-*Biomass_regeneration* or *Biomass_regenerationPM*. See modules prefixed
-"*fireSense\_*" at <https://github.com/PredictiveEcology/>;
+- *fireSense*: climate- and land-cover-sensitive fire model simulating fire
+  ignition, escape and spread processes as a function of climate and
+  land-cover. Includes built-in parameterisation of these processes using
+  climate, land-cover, fire occurrence and fire perimeter data. Requires using
+  *Biomass_regeneration* or *Biomass_regenerationPM*. See modules prefixed
+  "*fireSense\_*" at <https://github.com/PredictiveEcology/>;
 
--   [*LandMine*](https://github.com/PredictiveEcology/LandMine): wildfire
-ignition and cover-sensitive wildfire spread model based on a fire return
-interval input. Requires using *Biomass_regeneration* or
-*Biomass_regenerationPM*;
+- [*LandMine*](https://github.com/PredictiveEcology/LandMine): wildfire
+  ignition and cover-sensitive wildfire spread model based on a fire return
+  interval input. Requires using *Biomass_regeneration* or
+  *Biomass_regenerationPM*;
 
--   [*scfm*](https://github.com/PredictiveEcology/scfm): spatially explicit fire
-spread module parameterised and modelled as a stochastic three-part process
-of ignition, escape, and spread. Requires using *Biomass_regeneration* or
-*Biomass_regenerationPM*.
+- [*scfm*](https://github.com/PredictiveEcology/scfm): spatially explicit fire
+  spread module parameterised and modelled as a stochastic three-part process
+  of ignition, escape, and spread. Requires using *Biomass_regeneration* or
+  *Biomass_regenerationPM*.
 
 **Validation modules:**
 
--   [*Biomass_validationKNN*](https://github.com/PredictiveEcology/Biomass_validationKNN):
-calculates two validation metrics (mean absolute deviation and sum of
-negative log-likelihoods) on species presences/absences and biomass-related
-properties across the simulated landscape. By default, it uses an
-independent dataset of species (ref:percent) cover and stand biomass for
-2011, assuming that this is a second snapshot of the landscape.
+- [*Biomass_validationKNN*](https://github.com/PredictiveEcology/Biomass_validationKNN):
+  calculates two validation metrics (mean absolute deviation and sum of
+  negative log-likelihoods) on species presences/absences and biomass-related
+  properties across the simulated landscape. By default, it uses an
+  independent dataset of species (ref:percent) cover and stand biomass for
+  2011, assuming that this is a second snapshot of the landscape.
 
 ## Module manual
 
-### General functioning {#general-functioning}
+### General functioning
 
 *Biomass_core* is a forest landscape model based on the LANDIS-II Biomass
-Succession Extension v.3.2.1 model [LBSE, @SchellerMiranda2015]. It is the core
+Succession Extension v.3.2.1 model (LBSE, [Scheller & Miranda 2015](#ref-SchellerMiranda2015)). It is the core
 forest succession model of the LandR ecosystem of `SpaDES` modules. Similarly to
 LBSE, *Biomass_core* simulates changes in tree cohort aboveground biomass
-($g/m^2$) by calculating growth, mortality and recruitment as functions of pixel
+($`g/m^2`$) by calculating growth, mortality and recruitment as functions of pixel
 and species characteristics, competition and disturbances (Fig.
-\@ref(fig:fig-Biomass-core)). Note that, by default, cohorts are unique
+<a href="#fig:fig-Biomass-core">1</a>). Note that, by default, cohorts are unique
 combinations of species and age, but this can be changed via the
 `cohortDefinitionCols` parameter (see [List of parameters](#params-list)).
 
@@ -192,7 +171,7 @@ serotiny, resprouting and germination.
 Disturbances (e.g., fire) can cause cohort mortality and trigger
 post-disturbance regeneration. Two post-disturbance regeneration mechanisms have
 been implemented, following LBSE: serotiny and resprouting
-[@SchellerMiranda2015]. Post-disturbance mortality and regeneration only occur
+([Scheller & Miranda 2015](#ref-SchellerMiranda2015)). Post-disturbance mortality and regeneration only occur
 in response to fire and are simulated in two separate, but interchangeable
 modules, *Biomass_regeneration* and *Biomass_regenerationPM* that differ with
 respect to the level of post-fire mortality they simulate (complete or partial
@@ -201,7 +180,7 @@ mortality, respectively).
 Cohort germination (also called cohort establishment) occurs if seeds are
 available from local sources (the pixel), or via seed dispersal. Seed dispersal
 can be of three modes: 'no dispersal', 'universal dispersal' (arguably, only
-interesting for dummy case studies) or 'ward dispersal' [@SchellerMiranda2015].
+interesting for dummy case studies) or 'ward dispersal' ([Scheller & Miranda 2015](#ref-SchellerMiranda2015)).
 Briefly, the 'ward dispersal' algorithm describes a flexible kernel that
 calculates the probability of a species colonising a neighbour pixel as a
 function of distance from the source and dispersal-related (and invariant)
@@ -211,29 +190,29 @@ Finally, both germination and regeneration success depend on the species'
 probability of germination in a given pixel ([probabilities of
 germination](#prob-germ)).
 
-We refer the reader to @SchellerMiranda2015, @SchellerDomingo2011 and
-@SchellerDomingo2012 for further details with respect to the above mentioned
+We refer the reader to Scheller & Miranda ([2015](#ref-SchellerMiranda2015)), Scheller & Domingo ([2011](#ref-SchellerDomingo2011)) and
+Scheller & Domingo ([2012](#ref-SchellerDomingo2012)) for further details with respect to the above mentioned
 mechanisms implemented in *Biomass_core*. In a later section of this manual, we
 highlight existing [differences between *Biomass_core* and
 LBSE](#biomass-core-vs-lbse), together with [comparisons between the two
 modules](#biomass-core-vs-lbse-comparisons).
 
-### Initialisation, inputs and parameters {#init-inputs-params}
+### Initialisation, inputs and parameters
 
 To initialise and simulate forest dynamics in any given landscape,
 *Biomass_core* requires a number of inputs and parameters namely:
 
--   [initial cohort biomass and age](#initial-objs) values across the landscape;
+- [initial cohort biomass and age](#initial-objs) values across the landscape;
 
--   [invariant species traits](#invariant-traits) values;
+- [invariant species traits](#invariant-traits) values;
 
--   [spatio-temporally varying species traits](#varying-traits) values (or just
-spatially-varying);
+- [spatio-temporally varying species traits](#varying-traits) values (or just
+  spatially-varying);
 
--   [location- (ecolocation-) specific parameters](#ecolocation-traits);
+- [location- (ecolocation-) specific parameters](#ecolocation-traits);
 
--   and the [probabilities of germination](#prob-germ) given a species' shade
-tolerance and site shade.
+- and the [probabilities of germination](#prob-germ) given a species' shade
+  tolerance and site shade.
 
 These are detailed below and in the [full list of input objects](#inputs-list).
 The *Biomass_borealDataPrep* module manual also provides information about the
@@ -241,7 +220,7 @@ estimation of many of these traits/inputs from available data, or their
 adjustment using published values or our best knowledge of boreal forest
 dynamics in Western Canada.
 
-Unlike the initialisation in LBSE[^biomass_core-1], *Biomass_core* initialises
+Unlike the initialisation in LBSE[^1], *Biomass_core* initialises
 the simulation using data-derived initial cohort biomass and age. This
 information is ideally supplied by data and calibration modules like
 *Biomass_borealDataPrep* ([Links to other modules](#links-modules)), but
@@ -254,18 +233,12 @@ provided by data and calibration modules, like *Biomass_borealDataPrep* and
 familiar with these data modules and then try to create their own modules (or
 modify existing ones) for their purpose.
 
-[^biomass_core-1]: in LBSE the initialisation consists in "iterat[ing] the
-number of time steps equal to the maximum cohort age for each site",
-beginning at 0 minus *t* (*t =* oldest cohort age) and adding cohorts at the
-appropriate time until the initial simulation time is reached (0)
-[@SchellerMiranda2015].
-
-#### Initial cohort biomass and age {#initial-objs}
+#### Initial cohort biomass and age
 
 Initial cohort biomass and age are derived from stand biomass (`biomassMap`
 raster layer), stand age (`standAgeMap` raster layer) and species (ref:percent)
 cover (`speciesLayers` raster layers) data (see Table
-\@ref(tab:moduleInputs2-Biomass-core)) and formatted into the `cohortData`
+<a href="#tab:moduleInputs2-Biomass-core">5</a>) and formatted into the `cohortData`
 object. The `cohortData` table is a central simulation object that tracks the
 current year's cohort biomass, age, mortality (lost biomass) and aboveground net
 primary productivity (ANPP) per species and pixel group (`pixelGroup`). At the
@@ -289,37 +262,33 @@ to produce them: a study area polygon (`studyArea`), the `biomassMap`,
 `standAgeMap`, `speciesLayers` and `ecoregionMap` raster layers (see the [list
 of input objects](#inputs-list) for more detail).
 
-#### Invariant species traits {#invariant-traits}
+#### Invariant species traits
 
 These are spatio-temporally constant traits that mostly influence population
 dynamics (e.g., growth, mortality, dispersal) and responses to fire (fire
 tolerance and regeneration).
 
 By default, *Biomass_core* obtains trait values from available LANDIS-II tables
-(see Table \@ref(tab:moduleInputs2-Biomass-core)), but traits can be
+(see Table <a href="#tab:moduleInputs2-Biomass-core">5</a>), but traits can be
 adjusted/supplied by the user or by other modules. For instance, using
 *Biomass_borealDataPrep* will adjust some trait values for Western Canadian
-boreal forests [e.g., longevity values are adjusted following
-@BurtonCumming1995], while using *Biomass_speciesParameters* calibrates the
+boreal forests (e.g., longevity values are adjusted following [Burton & Cumming 1995](#ref-BurtonCumming1995)), while using *Biomass_speciesParameters* calibrates the
 `growthcurve` and `mortalityshape` parameters and estimates two additional
 species traits (`inflationFactor` and `mANPPproportion`) to calibrate `maxB` and
 `maxANPP` (respectively).
 
-Table \@ref(tab:invariantSpptraits) shows an example of a table of invariant
+Table <a href="#tab:invariantSpptraits">1</a> shows an example of a table of invariant
 species traits. Note that *Biomass_core* (alone) requires all the columns Table
-\@ref(tab:invariantSpptraits) in to be present, with the exception of
+<a href="#tab:invariantSpptraits">1</a> in to be present, with the exception of
 `firetolerance`, `postfireregen`, `resproutprob`, `resproutage_min` and
 `resproutage_max`, which are used by the post-fire regeneration modules
 (*Biomass_regeneration* and *Biomass_regenerationPM*).
 
-Please see @SchellerDomingo2011 [p.18] and @SchellerMiranda2015 [p.16] for
+Please see Scheller & Domingo ([2011](#ref-SchellerDomingo2011)) and Scheller & Miranda ([2015](#ref-SchellerMiranda2015)) for
 further detail.
 
-\newpage
-\blandscape
-
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:invariantSpptraits)Example of an invariant species traits table (the `species` table object in the module), with species (ref:Abie-sp), (ref:Pice-eng), (ref:Pice-gla), (ref:Pinu-sp), (ref:Popu-sp) and (ref:Pseud-men).  Note that these are theoretical values.</caption>
+<caption><span id="tab:invariantSpptraits"></span>Table 1: Example of an invariant species traits table (the `species` table object in the module), with species <em>Abies sp.</em> (Abie_sp), <em>Picea engelmannii</em> (Pice_eng), <em>Picea glauca</em> (Pice_gla), <em>Pinus sp.</em> (Pinu_sp), <em>Populus sp.</em> (Popu_sp) and <em>Pseudotsuga menziesii</em> (Pseu_men).  Note that these are theoretical values.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> speciesCode </th>
@@ -431,9 +400,7 @@ further detail.
 </tbody>
 </table>
 
-\elandscape
-
-#### Spatio-temporally varying species traits {#varying-traits}
+#### Spatio-temporally varying species traits
 
 These traits vary between species, by ecolocation and, potentially, by year if
 the `year` column is not omitted and several years exist (in which case last
@@ -446,11 +413,10 @@ trait values derived from data (by default, pertinent for Canadian boreal forest
 applications), or passing a custom table directly. *Biomass_speciesParameters*
 further calibrates `maxB` and `maxANPP` by estimating two additional invariant
 species traits (`inflationFactor` and `mANPPproportion`; also for Western
-Canadian forests). See Table \@ref(tab:varyingSpptraits) for an example.
-
+Canadian forests). See Table <a href="#tab:varyingSpptraits">2</a> for an example.
 
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:varyingSpptraits)Example of a spatio-temporally varying species traits table (the `speciesEcoregion` table object in the module), with two ecolocations (called `ecoregionGroups`) and species (ref:Abie-sp), (ref:Pice-eng), (ref:Pice-gla), (ref:Pinu-sp), (ref:Popu-sp) and (ref:Pseud-men). If a simulation runs for 10 year using this table, trait values from year 2 would be used during simulation years 2-10.</caption>
+<caption><span id="tab:varyingSpptraits"></span>Table 2: Example of a spatio-temporally varying species traits table (the `speciesEcoregion` table object in the module), with two ecolocations (called `ecoregionGroups`) and species <em>Abies sp.</em> (Abie_sp), <em>Picea engelmannii</em> (Pice_eng), <em>Picea glauca</em> (Pice_gla), <em>Pinus sp.</em> (Pinu_sp), <em>Populus sp.</em> (Popu_sp) and <em>Pseudotsuga menziesii</em> (Pseu_men). If a simulation runs for 10 year using this table, trait values from year 2 would be used during simulation years 2-10.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> ecoregionGroup </th>
@@ -609,7 +575,7 @@ Canadian forests). See Table \@ref(tab:varyingSpptraits) for an example.
 </tbody>
 </table>
 
-#### Ecolocation-specific parameters -- minimum relative biomass {#ecolocation-traits}
+#### Ecolocation-specific parameters -- minimum relative biomass
 
 Minimum relative biomass (`minRelativeB`) is the only ecolocation-specific
 parameter used in *Biomass_core*. It is used to determine the shade level in
@@ -617,7 +583,7 @@ each pixel (i.e., site shade) with respect to the total potential maximum
 biomass for that pixel (i.e., the sum of all `maxB` values in the pixel's
 ecolocation). If relative biomass in the stand (with regards to the total
 potential maximum biomass) is above the minimum relative biomass thresholds, the
-pixel is assigned that threshold's site shade value [@SchellerMiranda2015].
+pixel is assigned that threshold's site shade value ([Scheller & Miranda 2015](#ref-SchellerMiranda2015)).
 
 The shade level then influences the germination and regeneration of new cohorts,
 depending on their shade tolerance (see [Probabilities of
@@ -627,13 +593,13 @@ Site shade varies from X0 (no shade) to X5 (maximum shade). By default,
 *Biomass_core* uses the same minimum realtive biomass threshold values across
 all ecolocations, adjusted from a [publicly available LANDIS-II
 table](https://github.com/dcyr/LANDIS-II_IA_generalUseFiles) to better reflect
-Western Canada boreal forest dynamics (see Table \@ref(tab:minRelB)).
+Western Canada boreal forest dynamics (see Table <a href="#tab:minRelB">3</a>).
 *Biomass_borealDataPrep* does the same adjustment by default. As with other
 inputs, these values can be adjusted by using other modules or by passing
 user-defined tables.
 
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:minRelB)Example of a minimum relative biomass table (the `minRelativeB` table object in the module), with two ecolocations (`ecoregionGroups`) sharing the same values</caption>
+<caption><span id="tab:minRelB"></span>Table 3: Example of a minimum relative biomass table (the `minRelativeB` table object in the module), with two ecolocations (`ecoregionGroups`) sharing the same values</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> ecoregionGroup </th>
@@ -664,18 +630,18 @@ user-defined tables.
 </tbody>
 </table>
 
-#### Probabilities of germination {#prob-germ}
+#### Probabilities of germination
 
 A species' probability of germination results from the combination of its shade
 tolerance level (an invariant species trait in the `species` table; Table
-\@ref(tab:invariantSpptraits)) and the site shade -- defined by the amount of
+<a href="#tab:invariantSpptraits">1</a>) and the site shade -- defined by the amount of
 biomass in the pixel, see [minimum relative biomass
-parameter](#ecolocation-traits) -- [@SchellerMiranda2015, p. 14]. By default, both
+parameter](#ecolocation-traits) -- ([Scheller & Miranda 2015](#ref-SchellerMiranda2015)). By default, both
 *Biomass_core* and *Biomass_borealDataPrep* use a publicly available LANDIS-II
-table (called `sufficientLight` in the module; Table \@ref(tab:suffLight)).
+table (called `sufficientLight` in the module; Table <a href="#tab:suffLight">4</a>).
 
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:suffLight)Default species probability of germination values used by (ref:Biomass-core) and (ref:Biomass-borealdataPrep). Columns X0-X5 are different site shade levels and each line has the probability of germination for each site shade and species shade tolerance combination.</caption>
+<caption><span id="tab:suffLight"></span>Table 4: Default species probability of germination values used by <em>Biomass_core</em> and <em>Biomass_borealDataPrep</em>. Columns X0-X5 are different site shade levels and each line has the probability of germination for each site shade and species shade tolerance combination.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> species shade tolerance </th>
@@ -736,7 +702,7 @@ table (called `sufficientLight` in the module; Table \@ref(tab:suffLight)).
 </tbody>
 </table>
 
-#### Other module inputs {#other-inputs}
+#### Other module inputs
 
 The remaining module input objects either do not directly influence the basic
 mechanisms implemented in *Biomass_core* (e.g., `sppColorVect` and
@@ -748,148 +714,140 @@ simulation (e.g., `studyArea` and `rasterToMatch`).
 The next section provides a complete list of all input objects, including those
 already mentioned above.
 
-### List of input objects {#inputs-list}
+### List of input objects
 
 All of *Biomass_core*'s input objects have (theoretical) defaults that are
-produced automatically by the module[^biomass_core-2]. We suggest that new users
+produced automatically by the module[^2]. We suggest that new users
 run *Biomass_core* by itself supplying only a `studyArea` polygon, before
 attempting to supply their own or combining *Biomass_core* with other modules.
 This will enable them to become familiar with all the input objects in a
 theoretical setting.
 
-[^biomass_core-2]: usually, default inputs are made when running the
-`.inputObjects` function (inside the module R script) during the `simInit`
-call and in the `init` event during the `spades` call -- see
-`?SpaDES.core::events` and `SpaDES.core::simInit`
-
-Of the inputs listed in Table \@ref(tab:moduleInputs2-Biomass-core), the
+Of the inputs listed in Table <a href="#tab:moduleInputs2-Biomass-core">5</a>, the
 following are particularly important and deserve special attention:
 
 **Spatial layers**
 
--   `ecoregionMap` -- a raster layer with ecolocation IDs. Note that the term
-"ecoregion" was inherited from LBSE and kept for consistency with original
-LBSE code, but we prefer to call them ecolocations to avoid confusion with
-the ecoregion-level classification of the [National Ecological
-Classification of Canada
-(NECC)](https://open.canada.ca/data/en/dataset/3ef8e8a9-8d05-4fea-a8bf-7f5023d2b6e1).
-Ecolocations group pixels with similar biophysical conditions. By default,
-we use two levels of grouping in our applications: the first level being an
-ecological classification such as ecodistricts from the NECC, and the second
-level is a land-cover classification. Hence, these ecolocations contain
-relatively coarse scale regional information plus finer scale land cover
-information. The `ecoregionMap` layer must be defined as a categorical
-raster, with an associated Raster Attribute Table (RAT; see, e.g.,
-`raster::ratify`). The RAT must contain the columns: `ID` (the value in the
-raster layer), `ecoregion` (the first level of grouping) and
-`ecoregionGroup` (the full ecolocation "name" written as
-\<firstlevel_secondlevel\>). Note that if creating `ecoregionGroup`'s by
-combining two raster layers whose values are numeric (as in
-*Biomass_borealDataPrep*), the group label is a character combination of two
-numeric grouping levels. For instance, if Natural Ecoregion `2` has
-land-cover types `1`, `2` and `3`, the RAT will contain `ID = {1,2,3}`,
-`ecoregion = {2}` and `ecoregionGroup = {2_1, 2_2, 2_3}`. However, the user
-is free to use any groupings they wish. Finally, note that all ecolocations
-(`ecoregionGroup`'s) are should be listed in the `ecoregion` table.
+- `ecoregionMap` -- a raster layer with ecolocation IDs. Note that the term
+  "ecoregion" was inherited from LBSE and kept for consistency with original
+  LBSE code, but we prefer to call them ecolocations to avoid confusion with
+  the ecoregion-level classification of the [National Ecological
+  Classification of Canada
+  (NECC)](https://open.canada.ca/data/en/dataset/3ef8e8a9-8d05-4fea-a8bf-7f5023d2b6e1).
+  Ecolocations group pixels with similar biophysical conditions. By default,
+  we use two levels of grouping in our applications: the first level being an
+  ecological classification such as ecodistricts from the NECC, and the second
+  level is a land-cover classification. Hence, these ecolocations contain
+  relatively coarse scale regional information plus finer scale land cover
+  information. The `ecoregionMap` layer must be defined as a categorical
+  raster, with an associated Raster Attribute Table (RAT; see, e.g.,
+  `raster::ratify`). The RAT must contain the columns: `ID` (the value in the
+  raster layer), `ecoregion` (the first level of grouping) and
+  `ecoregionGroup` (the full ecolocation "name" written as
+  \<firstlevel_secondlevel\>). Note that if creating `ecoregionGroup`'s by
+  combining two raster layers whose values are numeric (as in
+  *Biomass_borealDataPrep*), the group label is a character combination of two
+  numeric grouping levels. For instance, if Natural Ecoregion `2` has
+  land-cover types `1`, `2` and `3`, the RAT will contain `ID = {1,2,3}`,
+  `ecoregion = {2}` and `ecoregionGroup = {2_1, 2_2, 2_3}`. However, the user
+  is free to use any groupings they wish. Finally, note that all ecolocations
+  (`ecoregionGroup`'s) are should be listed in the `ecoregion` table.
 
--   `rasterToMatch` -- a RasterLayer, with a given resolution and projection
-determining the pixels (i.e., non-NA values) where forest dynamics will be
-simulated. Needs to match `studyArea`. If not supplied, *Biomass_core*
-attempts to produce it from `studyArea`, using `biomassMap` as the template
-for spatial resolution and projection.
+- `rasterToMatch` -- a RasterLayer, with a given resolution and projection
+  determining the pixels (i.e., non-NA values) where forest dynamics will be
+  simulated. Needs to match `studyArea`. If not supplied, *Biomass_core*
+  attempts to produce it from `studyArea`, using `biomassMap` as the template
+  for spatial resolution and projection.
 
--   `studyArea` -- a `SpatialPolygonsDataFrame` with a single polygon
-determining the where the simulation will take place. This is the only input
-object that **must be supplied by the user or another module**.
+- `studyArea` -- a `SpatialPolygonsDataFrame` with a single polygon
+  determining the where the simulation will take place. This is the only input
+  object that **must be supplied by the user or another module**.
 
--   `speciesLayers` -- layers of species (ref:percent) cover data. Default data
-currently comes from the Spatialized Canadian National Forest Inventory 
-[`SCANFI`; @Guindon2023, @Guindon2024], a raster-based database of forest 
-characteristics including species covers. The species must match those 
-available in default (or provided) species traits tables (the `species` 
-and `speciesEcoregion` tables).
+- `speciesLayers` -- layers of species (ref:percent) cover data. Default data
+  currently comes from the Spatialized Canadian National Forest Inventory
+  \[`SCANFI`; Guindon *et al.* ([2023](#ref-Guindon2023)), Guindon *et al.* ([2024](#ref-Guindon2024))\], a raster-based database of forest
+  characteristics including species covers. The species must match those
+  available in default (or provided) species traits tables (the `species`
+  and `speciesEcoregion` tables).
 
 **Species traits and other parameter tables**
 
--   `ecoregion` -- a `data.table` listing all ecolocation "names"
-(*ecoregionGroup* column; see `ecoregionMap` above for details) and their
-state (active -- `yes` -- or inactive -- `no`)
+- `ecoregion` -- a `data.table` listing all ecolocation "names"
+  (*ecoregionGroup* column; see `ecoregionMap` above for details) and their
+  state (active -- `yes` -- or inactive -- `no`)
 
--   `minRelativeB` -- a `data.table` of minimum relative biomass values. See
-[Ecolocation-specific parameters -- minimum relative
-biomass](#ecolocation-traits).
+- `minRelativeB` -- a `data.table` of minimum relative biomass values. See
+  [Ecolocation-specific parameters -- minimum relative
+  biomass](#ecolocation-traits).
 
--   `species` -- a `data.table` of [invariant species
-traits](#invariant-traits).
+- `species` -- a `data.table` of [invariant species
+  traits](#invariant-traits).
 
--   `speciesEcoregion` -- a `data.table` of [spatio-temporally varying species
-traits](#varying-traits).
+- `speciesEcoregion` -- a `data.table` of [spatio-temporally varying species
+  traits](#varying-traits).
 
--   `sufficientLight` -- a `data.table` defining the probability of germination
-for a species, given its `shadetolerance` level (see `species` above) and
-the shade level in the pixel (see `minRelativeB` above). See [Probabilities
-of germination](#prob-germ).
+- `sufficientLight` -- a `data.table` defining the probability of germination
+  for a species, given its `shadetolerance` level (see `species` above) and
+  the shade level in the pixel (see `minRelativeB` above). See [Probabilities
+  of germination](#prob-germ).
 
--   `sppEquiv` -- a `data.table` of species name equivalences between various
-conventions. It must contain the columns *LandR* (species IDs in the LandR
-format), *EN_generic_short* (short generic species names in English -- or
-any other language -- used for plotting), *Type* (type of species, *Conifer*
-or *Deciduous*, as in "broadleaf") and *Leading* (same as *EN_generic_short*
-but with "leading" appended -- e.g., "Poplar
-leading")<!-- we should add an assertion that checks whether these columns are present early on!!! -->.
-See `?LandR::sppEquivalencies_CA` for more information.
+- `sppEquiv` -- a `data.table` of species name equivalences between various
+  conventions. It must contain the columns *LandR* (species IDs in the LandR
+  format), *EN_generic_short* (short generic species names in English -- or
+  any other language -- used for plotting), *Type* (type of species, *Conifer*
+  or *Deciduous*, as in "broadleaf") and *Leading* (same as *EN_generic_short*
+  but with "leading" appended -- e.g., "Poplar
+  leading")<!-- we should add an assertion that checks whether these columns are present early on!!! -->.
+  See `?LandR::sppEquivalencies_CA` for more information.
 
--   `sppColorVect` -- character. A named vector of colours used to plot species
-dynamics. Should contain one colour per species in the `species` table and,
-potentially a colour for species mixtures (named "Mixed"). Vector names must
-follow `species$speciesCode`.
+- `sppColorVect` -- character. A named vector of colours used to plot species
+  dynamics. Should contain one colour per species in the `species` table and,
+  potentially a colour for species mixtures (named "Mixed"). Vector names must
+  follow `species$speciesCode`.
 
--   `sppNameVector` -- (OPTIONAL) a character vector of species to be simulated.
-If provided, *Biomass_core* uses this vector to (attempt to) obtain `speciesLayers`
-for the listed species. If not provided, the user (or another module) can pass a filtered `sppEquiv` table
-(i.e., containing only the species that are to be simulated). If neither is provided,
-then *Biomass_core* attempts to use any species for which if finds available
-species (ref:percent) cover data in the study area.
+- `sppNameVector` -- (OPTIONAL) a character vector of species to be simulated.
+  If provided, *Biomass_core* uses this vector to (attempt to) obtain `speciesLayers`
+  for the listed species. If not provided, the user (or another module) can pass a filtered `sppEquiv` table
+  (i.e., containing only the species that are to be simulated). If neither is provided,
+  then *Biomass_core* attempts to use any species for which if finds available
+  species (ref:percent) cover data in the study area.
 
 **Cohort-simulation-related objects**
 
--   `cohortData` -- a `data.table` containing initial cohort information per
-`pixelGroup` (see `pixelGroupMap` below). This table is updated during the
-simulation as cohort dynamics are simulated. It must contain the following
-columns:
+- `cohortData` -- a `data.table` containing initial cohort information per
+  `pixelGroup` (see `pixelGroupMap` below). This table is updated during the
+  simulation as cohort dynamics are simulated. It must contain the following
+  columns:
 
-    -   *pixelGroup* -- integer. *pixelGroup* ID. See
+  - *pixelGroup* -- integer. *pixelGroup* ID. See
     [Hashing](#biomass-core-vs-lbse-enhan2).
-    
-    -   *ecoregionGroup* -- character. Ecolocation names. See `ecoregionMap` and
-    `ecoregion` objects above.
-    
-    -   *speciesCode* -- character. Species ID.
-    
-    -   *age* -- integer. Cohort age.
-    
-    -   *B* -- integer. Cohort biomass of the current year in $g/m^2$.
-    
-    -   *mortality* -- integer. Cohort dead biomass of the current year in
-    $g/m^2$. Usually filled with 0s in initial conditions.
 
-    -   *aNPPAct* -- integer. Actual aboveground net primary productivity of the
-    current year in $g/m^2$. `B` is the result of the previous year's `B`
+  - *ecoregionGroup* -- character. Ecolocation names. See `ecoregionMap` and
+    `ecoregion` objects above.
+
+  - *speciesCode* -- character. Species ID.
+
+  - *age* -- integer. Cohort age.
+
+  - *B* -- integer. Cohort biomass of the current year in $`g/m^2`$.
+
+  - *mortality* -- integer. Cohort dead biomass of the current year in
+    $`g/m^2`$. Usually filled with 0s in initial conditions.
+
+  - *aNPPAct* -- integer. Actual aboveground net primary productivity of the
+    current year in $`g/m^2`$. `B` is the result of the previous year's `B`
     minus the current year's `mortality` plus `aNPPAct`. Usually filled with
     0s in initial conditions. See "*1.1.3 Cohort growth and ageing*" section
-    of @SchellerMiranda2015.
+    of Scheller & Miranda ([2015](#ref-SchellerMiranda2015)).
 
--   `pixelGroupMap` -- a raster layer with `pixelGroup` IDs per pixel. Pixels
-are always grouped based on identical `ecoregionGroup`, `speciesCode`, `age`
-and `B` composition, even if the user supplies other initial groupings
-(e.g., this is possible in the *Biomass_borealDataPrep* data module).
-<!-- may be revised in following versions-->
-
-\newpage
-\blandscape
+- `pixelGroupMap` -- a raster layer with `pixelGroup` IDs per pixel. Pixels
+  are always grouped based on identical `ecoregionGroup`, `speciesCode`, `age`
+  and `B` composition, even if the user supplies other initial groupings
+  (e.g., this is possible in the *Biomass_borealDataPrep* data module).
+  <!-- may be revised in following versions-->
 
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:moduleInputs2-Biomass-core)List of (ref:Biomass-core) input objects and their description.</caption>
+<caption><span id="tab:moduleInputs2-Biomass-core"></span>Table 5: List of <em>Biomass_core</em> input objects and their description.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> objectName </th>
@@ -1022,21 +980,19 @@ and `B` composition, even if the user supplies other initial groupings
 </tbody>
 </table>
 
-\elandscape
-
-### List of parameters {#params-list}
+### List of parameters
 
 In addition to the above inputs objects, *Biomass_core* uses several
-parameters[^biomass_core-3] that control aspects like the simulation length, the
+parameters[^3] that control aspects like the simulation length, the
 "succession" time step, plotting and saving intervals, amongst others. Note that
 a few of these parameters are only relevant when simulating climate effects of
 cohort growth and mortality, which require also loading the `LandR.CS` R
-package[^biomass_core-4] (or another similar package). These are not discussed
+package[^4] (or another similar package). These are not discussed
 in detail here, since climate effects are calculated externally to
 *Biomass_core* in `LandR.CS` functions and thus documented there.
 
 A list of useful parameters and their description is listed below, while the
-full set of parameters is in Table \@ref(tab:moduleParams2-Biomass-core). Like
+full set of parameters is in Table <a href="#tab:moduleParams2-Biomass-core">6</a>. Like
 with input objects, default values are supplied for all parameters and we
 suggest the user becomes familiarized with them before attempting any changes.
 We also note that the `"spin-up"` and `"biomassMap"` options for the
@@ -1045,40 +1001,37 @@ no longer generates initial cohort biomass conditions using a spin-up based on
 initial stand age like LANDIS-II (`"spin-up"`), nor does it attempt to fill
 initial cohort biomasses using `biomassMap`.
 
-**Plotting and saving** 
+**Plotting and saving**
 
 - `.plots` -- activates/deactivates plotting and defines
-type of plotting (see `?Plots`);
+  type of plotting (see `?Plots`);
 
--   `.plotInitialTime` -- defines when plotting starts;
+- `.plotInitialTime` -- defines when plotting starts;
 
--   `.plotInterval` -- defines plotting frequency;
+- `.plotInterval` -- defines plotting frequency;
 
--   `.plotMaps` -- activates/deactivates map plotting;
+- `.plotMaps` -- activates/deactivates map plotting;
 
--   `.saveInitialTime` -- defines when saving starts;
+- `.saveInitialTime` -- defines when saving starts;
 
--   `.saveInterval` -- defines saving frequency;
+- `.saveInterval` -- defines saving frequency;
 
 **Simulation**
 
--   `seedingAlgorithm` -- dispersal type (see above);
+- `seedingAlgorithm` -- dispersal type (see above);
 
--   `successionTimestep` -- defines frequency of dispersal/local recruitment
-event (growth and mortality are always yearly);
+- `successionTimestep` -- defines frequency of dispersal/local recruitment
+  event (growth and mortality are always yearly);
 
 **Other**
 
--   `mixedType` -- how mixed forest stands are defined;
+- `mixedType` -- how mixed forest stands are defined;
 
--   `vegLeadingProportion` -- relative biomass threshold to consider a species
-"leading" (i.e., dominant);
-
-\newpage
-\blandscape
+- `vegLeadingProportion` -- relative biomass threshold to consider a species
+  "leading" (i.e., dominant);
 
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:moduleParams2-Biomass-core)List of (ref:Biomass-core) parameters and their description.</caption>
+<caption><span id="tab:moduleParams2-Biomass-core"></span>Table 6: List of <em>Biomass_core</em> parameters and their description.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> paramName </th>
@@ -1445,15 +1398,7 @@ event (growth and mortality are always yearly);
 </tbody>
 </table>
 
-\elandscape
-
-[^biomass_core-3]: in `SpaDES` lingo parameters are "small" objects, such as an
-integer or boolean, that can be controlled via the `parameters` argument in
-`simInit`.
-
-[^biomass_core-4]: <https://github.com/ianmseddy/LandR.CS>
-
-### List of outputs {#outputs-list}
+### List of outputs
 
 The main outputs of *Biomass_core* are the `cohortData` and `pixelGroupMap`
 containing cohort information per year (note that they are not saved by
@@ -1462,14 +1407,11 @@ landscape and the simulation length, and several maps of stand biomass,
 mortality and reproductive success (i.e, new biomass) on a yearly basis.
 
 However, any of the objects changed/output by *Biomass_core* (listed in Table
-\@ref(tab:moduleOutputs-Biomass-core)) can be saved via the `outputs` argument
-in `simInit`[^biomass_core-5].
-
-\newpage
-\blandscape
+<a href="#tab:moduleOutputs-Biomass-core">7</a>) can be saved via the `outputs` argument
+in `simInit`[^5].
 
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:moduleOutputs-Biomass-core)List of (ref:Biomass-core) output objects and their description.</caption>
+<caption><span id="tab:moduleOutputs-Biomass-core"></span>Table 7: List of <em>Biomass_core</em> output objects and their description.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> objectName </th>
@@ -1631,11 +1573,7 @@ in `simInit`[^biomass_core-5].
 </tbody>
 </table>
 
-\elandscape
-
-[^biomass_core-5]: see `?SpaDES.core::outputs`
-
-### Simulation flow and module events {#sim-flow}
+### Simulation flow and module events
 
 *Biomass_core* itself does not simulate disturbances or their effect on
 vegetation (i.e., post-disturbance mortality and regeneration). Should
@@ -1650,55 +1588,322 @@ immediately before post-disturbance effects are calculated.
 The general flow of *Biomass_core* processes with and without disturbances is:
 
 1.  Preparation of necessary objects for the simulation -- either by data and
-calibration modules or by *Biomass_core* itself (during `simInit` and the
-`init` event[^biomass_core-6]);
+    calibration modules or by *Biomass_core* itself (during `simInit` and the
+    `init` event[^6]);
 
 2.  Disturbances (OPTIONAL) -- simulated by a disturbance module (e.g.,
-*LandMine*);
+    *LandMine*);
 
 3.  Post-disturbance mortality/regeneration (OPTIONAL) -- simulated by a
-regeneration module (e.g., *Biomass_regeneration*);
+    regeneration module (e.g., *Biomass_regeneration*);
 
 4.  Seed dispersal (every `successionTimestep`; `Dispersal` event):
 
-    -   seed dispersal can be a slow process and has been adapted to occur every
-    10 years (default `successionTimestep`). The user can set it to occur
-    more/less often, with the caveat that if using *Biomass_borealDataPrep*
-    to estimate species establishment probabilities, these values are
-    integrated over 10 years.
-    -   see @SchellerDomingo2012 for details on dispersal algorithms.
+    - seed dispersal can be a slow process and has been adapted to occur every
+      10 years (default `successionTimestep`). The user can set it to occur
+      more/less often, with the caveat that if using *Biomass_borealDataPrep*
+      to estimate species establishment probabilities, these values are
+      integrated over 10 years.
+    - see Scheller & Domingo ([2012](#ref-SchellerDomingo2012)) for details on dispersal algorithms.
 
 5.  Growth and mortality (`mortalityAndGrowth` event):
 
-    -   unlike dispersal, growth and mortality always occur time step (year).
-    -   see @SchellerMladenoff2004 for further detail.
+    - unlike dispersal, growth and mortality always occur time step (year).
+    - see Scheller & Mladenoff ([2004](#ref-SchellerMladenoff2004)) for further detail.
 
 6.  Cohort age binning (every `successionTimestep`; `cohortAgeReclassification`
-event):
+    event):
 
-    -   follows the same frequency as dispersal, collapsing cohorts (i.e.,
-    summing their biomass/mortality/aNPP) to ages classes with resolution
-    equal to `successionTimestep`.
-    -   see @SchellerMiranda2015 for further detail.
+    - follows the same frequency as dispersal, collapsing cohorts (i.e.,
+      summing their biomass/mortality/aNPP) to ages classes with resolution
+      equal to `successionTimestep`.
+    - see Scheller & Miranda ([2015](#ref-SchellerMiranda2015)) for further detail.
 
 7.  Summary tables of regeneration (`summaryRegen` event), biomass, age, growth
-and mortality (`summaryBGM` event);
+    and mortality (`summaryBGM` event);
 
 8.  Plots of maps (`plotMaps` event) and averages (`plotAvgs` and
-`plotSummaryBySpecies` events);
+    `plotSummaryBySpecies` events);
 
 9.  Save outputs (`save` event).
 
 ... (repeat 2-9) ...
 
-[^biomass_core-6]: `simInit` is a `SpaDES` function that initialises the
-execution of one or more modules by parsing and checking their code and
-executing the `.inputObjects` function(s), where the developer provides
-mechanisms to satisfy each module's expected inputs with default values.
+<div class="figure">
 
-### Differences between *Biomass_core* and the LANDIS-II Biomass Succession Extension model (LBSE) {#biomass-core-vs-lbse}
+<img src="figures/Biomass_core_eventFlow.png" alt="Biomass_core events, as read from the module code with its default parameters." width="100%" />
+<p class="caption"><span id="fig:eventFlow-Biomass-core"></span>Figure 2: <em>Biomass_core</em> events, as read from the module code with its default parameters.</p>
 
-#### Algorithm changes {#biomass-core-vs-lbse-algo}
+</div>
+
+Table <a href="#tab:eventObjects-Biomass-core">8</a> lists, for each object, the code that writes it and the code that only reads it.
+
+<table class="table" style="width: auto !important; border-bottom: 0;">
+<caption><span id="tab:eventObjects-Biomass-core"></span>Table 8: Where each object of <em>Biomass_core</em> is written and read, in run order.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Object </th>
+   <th style="text-align:left;"> Written by </th>
+   <th style="text-align:left;"> Read by </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr grouplength="7"><td colspan="3" style="border-bottom: 1px solid;"><strong>Inputs</strong></td></tr>
+<tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> studyArea </td>
+   <td style="text-align:left;"> .inputObjects (default) </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> columnsForPixelGroups </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> init </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> rasterToMatch </td>
+   <td style="text-align:left;"> .inputObjects (default) </td>
+   <td style="text-align:left;"> init, mortalityAndGrowth, plotSummaryBySpecies </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> sppEquiv </td>
+   <td style="text-align:left;"> .inputObjects (default) </td>
+   <td style="text-align:left;"> init </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> studyAreaReporting </td>
+   <td style="text-align:left;"> .inputObjects (default) </td>
+   <td style="text-align:left;"> init, plotSummaryBySpecies, plotMaps </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> sufficientLight </td>
+   <td style="text-align:left;"> .inputObjects (default) </td>
+   <td style="text-align:left;"> Dispersal </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> cceArgs </td>
+   <td style="text-align:left;"> .inputObjects (default) </td>
+   <td style="text-align:left;"> mortalityAndGrowth </td>
+  </tr>
+  <tr grouplength="13"><td colspan="3" style="border-bottom: 1px solid;"><strong>Inputs the module also updates</strong></td></tr>
+<tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> biomassMap </td>
+   <td style="text-align:left;"> init </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> cohortData </td>
+   <td style="text-align:left;"> init, Dispersal, mortalityAndGrowth, cohortAgeReclassification </td>
+   <td style="text-align:left;"> summaryRegen, summaryBGM, plotSummaryBySpecies, plotAvgs </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> ecoregion </td>
+   <td style="text-align:left;"> init </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> ecoregionMap </td>
+   <td style="text-align:left;"> init </td>
+   <td style="text-align:left;"> Dispersal, summaryBGM </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> lastReg </td>
+   <td style="text-align:left;"> init, Dispersal </td>
+   <td style="text-align:left;"> mortalityAndGrowth </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> minRelativeB </td>
+   <td style="text-align:left;"> init </td>
+   <td style="text-align:left;"> Dispersal </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> pixelGroupMap </td>
+   <td style="text-align:left;"> init, Dispersal, mortalityAndGrowth </td>
+   <td style="text-align:left;"> summaryRegen, summaryBGM, plotSummaryBySpecies, plotAvgs </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> species </td>
+   <td style="text-align:left;"> .inputObjects (default), init </td>
+   <td style="text-align:left;"> Dispersal, mortalityAndGrowth, plotSummaryBySpecies, plotMaps, plotAvgs </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> speciesEcoregion </td>
+   <td style="text-align:left;"> init </td>
+   <td style="text-align:left;"> Dispersal, mortalityAndGrowth </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> speciesLayers </td>
+   <td style="text-align:left;"> .inputObjects (default), init </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> sppColorVect </td>
+   <td style="text-align:left;"> .inputObjects (default), init </td>
+   <td style="text-align:left;"> summaryBGM, plotSummaryBySpecies, plotMaps </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> sppNameVector </td>
+   <td style="text-align:left;"> .inputObjects (default), init </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> treedFirePixelTableSinceLastDisp </td>
+   <td style="text-align:left;"> .inputObjects (default), Dispersal </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr grouplength="17"><td colspan="3" style="border-bottom: 1px solid;"><strong>Outputs</strong></td></tr>
+<tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> activePixelIndex </td>
+   <td style="text-align:left;"> init </td>
+   <td style="text-align:left;"> Dispersal </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> activePixelIndexReporting </td>
+   <td style="text-align:left;"> init </td>
+   <td style="text-align:left;"> plotSummaryBySpecies </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> inactivePixelIndex </td>
+   <td style="text-align:left;"> init </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> inactivePixelIndexReporting </td>
+   <td style="text-align:left;"> init </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> lastFireYear </td>
+   <td style="text-align:left;"> init </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> regenerationOutput </td>
+   <td style="text-align:left;"> init, Dispersal </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> simulatedBiomassMap </td>
+   <td style="text-align:left;"> init, summaryBGM </td>
+   <td style="text-align:left;"> plotMaps </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> simulationOutput </td>
+   <td style="text-align:left;"> init, summaryBGM </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> simulationTreeOutput </td>
+   <td style="text-align:left;"> init, mortalityAndGrowth </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> spinupOutput </td>
+   <td style="text-align:left;"> init </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> vegTypeMap </td>
+   <td style="text-align:left;"> init, summaryBGM </td>
+   <td style="text-align:left;"> plotSummaryBySpecies, plotMaps </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> reproductionMap </td>
+   <td style="text-align:left;"> summaryRegen </td>
+   <td style="text-align:left;"> plotMaps </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> ANPPMap </td>
+   <td style="text-align:left;"> summaryBGM </td>
+   <td style="text-align:left;"> plotMaps </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> mortalityMap </td>
+   <td style="text-align:left;"> summaryBGM </td>
+   <td style="text-align:left;"> plotMaps </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> summaryBySpecies </td>
+   <td style="text-align:left;"> plotSummaryBySpecies </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> summaryBySpecies1 </td>
+   <td style="text-align:left;"> plotSummaryBySpecies </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;" indentlevel="1"> summaryLandscape </td>
+   <td style="text-align:left;"> plotAvgs </td>
+   <td style="text-align:left;">  </td>
+  </tr>
+</tbody>
+<tfoot><tr><td style="padding: 0; " colspan="100%">
+<sup></sup> Not shown, off with the default parameters: summaryBGMstart, summaryBGMpostDisp, summaryBGMpostRegen, summaryBGMpostGM, summaryBGMpostAging, buildVTM, plotTransitions, save.</td></tr></tfoot>
+</table>
+
+#### .inputObjects
+
+during simInit: defaults for inputs not supplied
+
+<img src="figures/Biomass_core_io_.inputObjects.png" style="width:100.0%" />
+
+#### init
+
+the init event
+
+<img src="figures/Biomass_core_io_init.png" style="width:100.0%" />
+
+#### Dispersal
+
+every 10 years (successionTimestep); first at start + 10 years
+
+<img src="figures/Biomass_core_io_Dispersal.png" style="width:100.0%" />
+
+#### mortalityAndGrowth
+
+every year; first at start (growthInitialTime)
+
+<img src="figures/Biomass_core_io_mortalityAndGrowth.png" style="width:100.0%" />
+
+#### cohortAgeReclassification
+
+every 10 years (successionTimestep); first at start + 10 years
+
+<img src="figures/Biomass_core_io_cohortAgeReclassification.png" style="width:100.0%" />
+
+#### summaryRegen
+
+every 10 years (successionTimestep); first at start + 10 years
+
+<img src="figures/Biomass_core_io_summaryRegen.png" style="width:100.0%" />
+
+#### summaryBGM
+
+every 10 years (successionTimestep); first at start
+
+<img src="figures/Biomass_core_io_summaryBGM.png" style="width:100.0%" />
+
+#### plotSummaryBySpecies
+
+every 10 years (.plotInterval); first at start; and at end
+
+<img src="figures/Biomass_core_io_plotSummaryBySpecies.png" style="width:100.0%" />
+
+#### plotMaps
+
+every 10 years (.plotInterval); first at start (.plotInitialTime)
+
+<img src="figures/Biomass_core_io_plotMaps.png" style="width:100.0%" />
+
+#### plotAvgs
+
+every 10 years (.plotInterval); first at start; and at end
+
+<img src="figures/Biomass_core_io_plotAvgs.png" style="width:100.0%" />
+
+### Differences between *Biomass_core* and the LANDIS-II Biomass Succession Extension model (LBSE)
+
+#### Algorithm changes
 
 Upon porting LBSE into R, we made six minor modifications to the original
 model's algorithms to better reflect ecological processes. This did not
@@ -1717,40 +1922,43 @@ growing space given their greater height (Scheller pers. comm.). We felt that
 within-year sequential growth, death and recruitment may be not ecologically
 accurate, and that the size-asymmetric competition was being accounted for
 twice, as the calculation of the competition index already considers the
-competitive advantage of older cohorts [as shown in the User's Guide,
-@SchellerMiranda2015]. Hence, in *Biomass_core* growth, mortality, recruitment
+competitive advantage of older cohorts (as shown in the User's Guide, [Scheller & Miranda 2015](#ref-SchellerMiranda2015)). Hence, in *Biomass_core* growth, mortality, recruitment
 and the competition index are calculated at the same time across all cohorts and
 species.
 
 Second, the unknown species-level sorting mechanism contained within LBSE (which
 changed depending on the species order in the input species list file), led to
 different simulation results depending on the input species list file (e.g.,
-Table \@ref(tab:tableLBSEtest1) and Fig. \@ref(fig:figLBSEtest1)). The
+Table <a href="#tab:tableLBSEtest1">9</a> and Fig. <a href="#fig:figLBSEtest1">3</a>). The
 calculation of competition, growth and mortality for all cohorts at the same
 time also circumvented this issue.
 
 <div class="figure" style="text-align: center">
-<img src="figures/figLBSEtest1.png" alt="Differences in total landscape aboveground biomass when using two different input species orders for the same community. These simulations demonstrate how the sequential calculation of the competition index, combined with a lack of explicit species ordering affect the overall landscape aboveground biomass in time when using different input species orders (see Table \@ref(tab:tableLBSEtest1)). In order to prevent differences introduced by cohort recruitment, species’ ages at sexual maturity were changed to the species’ longevity values, and the simulation ran for 75 years to prevent any cohorts from reaching sexual maturity. The bottom panel shows the difference between the two simulations in percentage, calculated as $\frac{Biomass_{order2} - Biomass_{order1}}{Biomass_{order2}} * 100$" width="60%" />
-<p class="caption">(\#fig:figLBSEtest1)Differences in total landscape aboveground biomass when using two different input species orders for the same community. These simulations demonstrate how the sequential calculation of the competition index, combined with a lack of explicit species ordering affect the overall landscape aboveground biomass in time when using different input species orders (see Table \@ref(tab:tableLBSEtest1)). In order to prevent differences introduced by cohort recruitment, species’ ages at sexual maturity were changed to the species’ longevity values, and the simulation ran for 75 years to prevent any cohorts from reaching sexual maturity. The bottom panel shows the difference between the two simulations in percentage, calculated as $\frac{Biomass_{order2} - Biomass_{order1}}{Biomass_{order2}} * 100$</p>
+
+<img src="figures/figLBSEtest1.png" alt="Differences in total landscape aboveground biomass when using two different input species orders for the same community. These simulations demonstrate how the sequential calculation of the competition index, combined with a lack of explicit species ordering affect the overall landscape aboveground biomass in time when using different input species orders (see Table 9). In order to prevent differences introduced by cohort recruitment, species’ ages at sexual maturity were changed to the species’ longevity values, and the simulation ran for 75 years to prevent any cohorts from reaching sexual maturity. The bottom panel shows the difference between the two simulations in percentage, calculated as $\frac{Biomass_{order2} - Biomass_{order1}}{Biomass_{order2}} * 100$" width="60%" />
+<p class="caption"><span id="fig:figLBSEtest1"></span>Figure 3: Differences in total landscape aboveground biomass when using two different input species orders for the same community. These simulations demonstrate how the sequential calculation of the competition index, combined with a lack of explicit species ordering affect the overall landscape aboveground biomass in time when using different input species orders (see Table <a href="#tab:tableLBSEtest1">9</a>). In order to prevent differences introduced by cohort recruitment, species’ ages at sexual maturity were changed to the species’ longevity values, and the simulation ran for 75 years to prevent any cohorts from reaching sexual maturity. The bottom panel shows the difference between the two simulations in percentage, calculated as $`\frac{Biomass_{order2} - Biomass_{order1}}{Biomass_{order2}} * 100`$</p>
+
 </div>
 
 Third, in LBSE the calculation of total pixel biomass for the purpose of
 calculating the initial biomass of a new cohort included the (previously
 calculated) biomass of other new cohorts when succession time step = 1, but not
 when time step was \> 1. This does not reflect the documentation in the User's
-Guide, which stated that "*Bsum [total pixel biomass] is the current total
+Guide, which stated that "*Bsum \[total pixel biomass\] is the current total
 biomass for the site (not including other new cohorts)*"
-[@SchellerMiranda2015,p. 4], when the succession time step was set to 1.
+([Scheller & Miranda 2015](#ref-SchellerMiranda2015)), when the succession time step was set to 1.
 Additionally, together with the lack of explicit ordering, this generated
 different results in terms of the biomass assigned to each new cohort (e.g.,
-Table \@ref(tab:tableLBSEtest2) and Fig. \@ref(fig:figLBSEtest2)). In
+Table <a href="#tab:tableLBSEtest2">10</a> and Fig. <a href="#fig:figLBSEtest2">4</a>). In
 *Biomass_core* the initial biomass of new cohorts is no longer calculated
 sequentially (as with competition, growth and mortality), and thus the biomass
 of new cohorts is never included in the calculation of total pixel biomass.
 
 <div class="figure" style="text-align: center">
-<img src="figures/figLBSEtest2.png" alt="Differences in the biomass assigned to new cohorts, summed for each species across pixels, when using two different input species orders for the same community and when the succession time step is 1. These simulations demonstrate how the different summation of total cohort biomass for a succession time step of 1 and the lack of explicit species ordering affect simulation results when changing the species order in the input file (see Table \@ref(tab:tableLBSEtest2)). Here, initial cohort ages were also set to 1. Values refer to the initial total biomass attributed to each species at the end of year 1." width="60%" />
-<p class="caption">(\#fig:figLBSEtest2)Differences in the biomass assigned to new cohorts, summed for each species across pixels, when using two different input species orders for the same community and when the succession time step is 1. These simulations demonstrate how the different summation of total cohort biomass for a succession time step of 1 and the lack of explicit species ordering affect simulation results when changing the species order in the input file (see Table \@ref(tab:tableLBSEtest2)). Here, initial cohort ages were also set to 1. Values refer to the initial total biomass attributed to each species at the end of year 1.</p>
+
+<img src="figures/figLBSEtest2.png" alt="Differences in the biomass assigned to new cohorts, summed for each species across pixels, when using two different input species orders for the same community and when the succession time step is 1. These simulations demonstrate how the different summation of total cohort biomass for a succession time step of 1 and the lack of explicit species ordering affect simulation results when changing the species order in the input file (see Table 10). Here, initial cohort ages were also set to 1. Values refer to the initial total biomass attributed to each species at the end of year 1." width="60%" />
+<p class="caption"><span id="fig:figLBSEtest2"></span>Figure 4: Differences in the biomass assigned to new cohorts, summed for each species across pixels, when using two different input species orders for the same community and when the succession time step is 1. These simulations demonstrate how the different summation of total cohort biomass for a succession time step of 1 and the lack of explicit species ordering affect simulation results when changing the species order in the input file (see Table <a href="#tab:tableLBSEtest2">10</a>). Here, initial cohort ages were also set to 1. Values refer to the initial total biomass attributed to each species at the end of year 1.</p>
+
 </div>
 
 Fourth, in LBSE, serotiny and resprouting could not occur in the same pixel
@@ -1778,7 +1986,7 @@ age-related mortality. We felt this is unlikely to be realistic in many cases.
 By default, this parameter is left at 0 to follow LBSE behaviour (i.e., no
 cohorts removal based on minimum biomass).
 
-#### Other enhancements {#biomass-core-vs-lbse-enhan}
+#### Other enhancements
 
 In addition to the sixth changes in growth, mortality and regeneration mentioned
 above, we enhanced modularity by separating the components that govern
@@ -1786,7 +1994,7 @@ vegetation responses to disturbances from *Biomass_core*, and implemented
 hashing, caching and testing to improve computational efficiency and insure
 performance.
 
-##### Modularity {#biomass-core-vs-lbse-enhan1}
+##### Modularity
 
 Unlike in LBSE, post-disturbance effects are not part of *Biomass_core* *per
 se*, but belong to two separate modules, used interchangeably
@@ -1811,32 +2019,34 @@ list](#params-list)). Should the user wish to change how climate effects on
 growth/mortality are calculated, they can provide new compatible functions
 (i.e., with the same names, inputs and outputs) via another R package.
 
-##### Hashing {#biomass-core-vs-lbse-enhan2}
+##### Hashing
 
 Our first strategy to improve simulation efficiency in *Biomass_core* was to use
-a hashing mechanism [@YangEtAl2011]. Instead of assigning a key to each pixel in
+a hashing mechanism ([Yang *et al.* 2011](#ref-YangEtAl2011)). Instead of assigning a key to each pixel in
 a raster and tracking the simulation for each pixel in a lookup table, we
 indexed pixels using a *pixelGroup* key that contained unique combinations of
 ecolocation and community composition (i.e., species, age and biomass
 composition), and tracked and stored simulation data for each *pixelGroup* (Fig.
-\@ref(fig:figLBSEtest3)). This algorithm was able to ease the computational
+<a href="#fig:figLBSEtest3">5</a>). This algorithm was able to ease the computational
 burden by significantly reducing the size of the lookup table and speeding-up
 the simulation process. After recruitment and disturbance events, pixels are
 rehashed into new pixel groups.
 
 <div class="figure" style="text-align: center">
-<img src="figures/figLBSEtest3.png" alt="Hashing design for (ref:Biomass-core). In the re-coded (ref:Biomass-core), the pixel group map was hashed based on the unique combination of species composition ('community map') and ecolocation map, and associated with a lookup table. The insert in the top-right corner was the original design that linked the map to the lookup table by pixel key." width="75%" />
-<p class="caption">(\#fig:figLBSEtest3)Hashing design for (ref:Biomass-core). In the re-coded (ref:Biomass-core), the pixel group map was hashed based on the unique combination of species composition ('community map') and ecolocation map, and associated with a lookup table. The insert in the top-right corner was the original design that linked the map to the lookup table by pixel key.</p>
+
+<img src="figures/figLBSEtest3.png" alt="Hashing design for Biomass_core. In the re-coded Biomass_core, the pixel group map was hashed based on the unique combination of species composition ('community map') and ecolocation map, and associated with a lookup table. The insert in the top-right corner was the original design that linked the map to the lookup table by pixel key." width="75%" />
+<p class="caption"><span id="fig:figLBSEtest3"></span>Figure 5: Hashing design for <em>Biomass_core</em>. In the re-coded <em>Biomass_core</em>, the pixel group map was hashed based on the unique combination of species composition ('community map') and ecolocation map, and associated with a lookup table. The insert in the top-right corner was the original design that linked the map to the lookup table by pixel key.</p>
+
 </div>
 
-##### Caching {#biomass-core-vs-lbse-enhan3}
+##### Caching
 
 The second strategy aimed at improving model efficacy was the implementation of
 caching during data-driven parametrisation and initialisation. Caching
 automatically archives outputs of a given function to disk (or memory) and reads
 them back when subsequent calls of this function are given identical inputs. All
 caching operations were achieved using the `reproducible` R package
-[@McIntireChubaty2020].
+([McIntire & Chubaty 2020](#ref-McIntireChubaty2020)).
 
 In the current version of *Biomass_core*, the spin-up phase was replaced by
 data-driven landscape initialisation and many model parameters were derived from
@@ -1851,10 +2061,10 @@ are re-run (see main text for examples). When not using data modules,
 *Biomass_core* still relies on caching for the preparation of its theoretical
 inputs.
 
-##### Testing {#biomass-core-vs-lbse-enhan4}
+##### Testing
 
 Finally, we implemented code testing to facilitate bug detection by comparing
-the outputs of functions (etc.) to expected outputs [@Wickham2011]. We built and
+the outputs of functions (etc.) to expected outputs ([Wickham 2011](#ref-Wickham2011)). We built and
 integrated code tests in *Biomass_core* and across all LandR modules and the
 `LandR` R package <!-- package name may change --> in the form of assertions,
 unit tests and integration tests. Assertions and unit tests are run
@@ -1873,34 +2083,36 @@ Finally, because *Biomass_core* (and all other LandR modules) code is hosted in
 public GitHub repositories, the module code is subject to the scrutiny of
 many users, who can identify issues and contribute to improve module code.
 
-#### Performance and accuracy of *Biomass_core* with respect to LBSE {#biomass-core-vs-lbse-comparisons}
+#### Performance and accuracy of *Biomass_core* with respect to LBSE
 
-In the recoding of *Biomass_core*, we used integration tests to ensured similar 
-outputs of each demographic process (namely, growth, mortality and recruitment) 
+In the recoding of *Biomass_core*, we used integration tests to ensured similar
+outputs of each demographic process (namely, growth, mortality and recruitment)
 to the outputs from its counterpart in LBSE. Here, we report the
 comparisons of the overall simulation (i.e., including all demographic
 processes) between LBSE and *Biomass_core* using three randomly generated
 initial communities (Tables
-\@ref(tab:tableLBSEtest3)-\@ref(tab:tableLBSEtest5)). The remaining input
+<a href="#tab:tableLBSEtest3">11</a>-<a href="#tab:tableLBSEtest5">13</a>). The remaining input
 parameters were taken from a LANDIS-II training course (Tables
-\@ref(tab:tableLBSEtest6)-\@ref(tab:tableLBSEtest9)), and contained species
+<a href="#tab:tableLBSEtest6">14</a>-<a href="#tab:tableLBSEtest9">17</a>), and contained species
 attributes information of 16 common tree species in boreal forests and 2
 ecolocations. We ran simulations for 1000 years, with a succession time step of
 10 and three replicates, which were enough to account for the variability
 produced by stochastic processes. Seed dispersal was set as "ward dispersal".
 
 The results suggested that *Biomass_core* had a good agreement with LBSE using
-the three randomly generated initial communities (Fig. \@ref(fig:figLBSEtest4)),
+the three randomly generated initial communities (Fig. <a href="#fig:figLBSEtest4">6</a>),
 with very small deviations for LBSE-generated biomasses. Notably, the mean
 differences between LBSE and *Biomass_core* were 0.03(ref:percent) (range:
--0.01(ref:percent) \~ 0.13(ref:percent)), 0.03(ref:percent) (range:
--0.01(ref:percent) \~ 0.11(ref:percent)) and 0.05(ref:percent)
-(-0.02(ref:percent) \~ 0.15(ref:percent)) for each initial community,
-respectively (right panels in Fig. \@ref(fig:figLBSEtest4) of this appendix).
+-0.01(ref:percent) ~ 0.13(ref:percent)), 0.03(ref:percent) (range:
+-0.01(ref:percent) ~ 0.11(ref:percent)) and 0.05(ref:percent)
+(-0.02(ref:percent) ~ 0.15(ref:percent)) for each initial community,
+respectively (right panels in Fig. <a href="#fig:figLBSEtest4">6</a> of this appendix).
 
 <div class="figure" style="text-align: center">
-<img src="figures/figLBSEtest4.png" alt="Visual comparison of simulation outputs for three randomly generated initial communities (left panels) and difference between those outputs (right panels). The (ref:percent) difference between LBSE and (ref:Biomass-core) were calculated as $\frac{Biomass_{LBSE} - Biomass_{Biomass_core}}{Biomass_{LBSE}} * 100$" width="60%" />
-<p class="caption">(\#fig:figLBSEtest4)Visual comparison of simulation outputs for three randomly generated initial communities (left panels) and difference between those outputs (right panels). The (ref:percent) difference between LBSE and (ref:Biomass-core) were calculated as $\frac{Biomass_{LBSE} - Biomass_{Biomass_core}}{Biomass_{LBSE}} * 100$</p>
+
+<img src="figures/figLBSEtest4.png" alt="Visual comparison of simulation outputs for three randomly generated initial communities (left panels) and difference between those outputs (right panels). The (ref:percent) difference between LBSE and Biomass_core were calculated as $\frac{Biomass_{LBSE} - Biomass_{Biomass_core}}{Biomass_{LBSE}} * 100$" width="60%" />
+<p class="caption"><span id="fig:figLBSEtest4"></span>Figure 6: Visual comparison of simulation outputs for three randomly generated initial communities (left panels) and difference between those outputs (right panels). The (ref:percent) difference between LBSE and <em>Biomass_core</em> were calculated as $`\frac{Biomass_{LBSE} - Biomass_{Biomass_core}}{Biomass_{LBSE}} * 100`$</p>
+
 </div>
 
 To examine how running time changed with map size, we ran simulations using maps
@@ -1909,27 +2121,28 @@ initialised with a single ecolocation and 7 different communities. Simulations
 were run for 120 years using a succession time step of 10 and replicated three
 times. To eliminate the effect of hardware on running time, we used machines
 that were all purchased at the same time, with equal specifications and running
-Windows 7. Each simulation ran on 2 CPU threads with a total RAM of 4000 Mb. 
+Windows 7. Each simulation ran on 2 CPU threads with a total RAM of 4000 Mb.
 
 For both LBSE and *Biomass_core*, the simulation time increased linearly with number
 of pixels, but the increase rate was smaller for *Biomass_core* (Fig.
-\@ref(fig:figLBSEtest5)a). This meant that while both models had similar
+<a href="#fig:figLBSEtest5">7</a>a). This meant that while both models had similar
 simulation efficiencies in small maps (\< 90,000 pixels), as map size increased
-*Biomass_core* was \~2 times faster than LBSE (maps \> 100,000 pixels; Fig.
-\@ref(fig:figLBSEtest5)a). *Biomass_core* also scaled better with map size, as
+*Biomass_core* was ~2 times faster than LBSE (maps \> 100,000 pixels; Fig.
+<a href="#fig:figLBSEtest5">7</a>a). *Biomass_core* also scaled better with map size, as
 LBSE speeds fluctuated between 19 to 25 seconds per 1,000 pixels across all map
 sizes, while *Biomass_core* decreased from 21 to 11 seconds per 1,000 pixels
-from smaller to larger maps (Fig. \@ref(fig:figLBSEtest5)b).
+from smaller to larger maps (Fig. <a href="#fig:figLBSEtest5">7</a>b).
 
 <div class="figure" style="text-align: center">
-<img src="figures/figLBSEtest5.png" alt="Simulation efficiencies of LBSE and (ref:Biomass-core) with increasing map size, in terms of a) mean running time across repetitions (left y-axis) and the ratio LBSE to (ref:Biomass-core) running times (right y-axis and blue line), and b) running time scalability as the mean running time per 1000 pixels." width="60%" />
-<p class="caption">(\#fig:figLBSEtest5)Simulation efficiencies of LBSE and (ref:Biomass-core) with increasing map size, in terms of a) mean running time across repetitions (left y-axis) and the ratio LBSE to (ref:Biomass-core) running times (right y-axis and blue line), and b) running time scalability as the mean running time per 1000 pixels.</p>
+
+<img src="figures/figLBSEtest5.png" alt="Simulation efficiencies of LBSE and Biomass_core with increasing map size, in terms of a) mean running time across repetitions (left y-axis) and the ratio LBSE to Biomass_core running times (right y-axis and blue line), and b) running time scalability as the mean running time per 1000 pixels." width="60%" />
+<p class="caption"><span id="fig:figLBSEtest5"></span>Figure 7: Simulation efficiencies of LBSE and <em>Biomass_core</em> with increasing map size, in terms of a) mean running time across repetitions (left y-axis) and the ratio LBSE to <em>Biomass_core</em> running times (right y-axis and blue line), and b) running time scalability as the mean running time per 1000 pixels.</p>
+
 </div>
 
-## Usage example {#example}
+## Usage example
 
-### Set up R libraries {#example-libs}
-
+### Set up R libraries
 
 ``` r
 options(repos = c(CRAN = "https://cloud.r-project.org"))
@@ -1949,7 +2162,7 @@ if (!require(Require, lib.loc = pkgPath)) {
 setLinuxBinaryRepo()
 ```
 
-### Get the module and module dependencies {#example-pkg-mods}
+### Get the module and module dependencies
 
 We can use the `SpaDES.project::getModule` function to download the module to
 the module folder specified above. Alternatively, see [SpaDES-modules
@@ -1961,7 +2174,6 @@ After downloading the module, it is important to make sure all module R package
 dependencies are installed in their correct version.
 `SpaDES.project::packagesInModules` makes a list of necessary packages for all
 modules in the `paths$modulePath`, and `Require` installs them.
-
 
 ``` r
 Require("PredictiveEcology/SpaDES.project@6d7de6ee12fc967c7c60de44f1aa3b04e6eeb5db", 
@@ -1986,7 +2198,7 @@ Require(c("SpaDES", "LandR", "reproducible", "pemisc"),
         upgrade = FALSE, install = FALSE)
 ```
 
-### Setup simulation {#example-setupSim}
+### Setup simulation
 
 Here we setup a simulation in a random study area, using any species within the
 `LandR::sppEquivalencies_CA` table that can be found there (*Biomass_core* will
@@ -1998,7 +2210,6 @@ also be saved.
 
 Please see the lists of [input objects](#inputs-list),
 [parameters](#params-list) and [outputs](#outputs-list) for more information.
-
 
 ``` r
 times <- list(start = 0, end = 30)
@@ -2041,7 +2252,7 @@ outputs <- data.frame(expand.grid(objectName = "cohortData",
                                   stringsAsFactors = FALSE))
 ```
 
-### Run simulation {#example-runSim}
+### Run simulation
 
 `simInitAndSpades` is a wrapper function that runs both `simInit` (which
 initialises all modules) and `spades` (which runs all modules, i.e., their events),
@@ -2049,7 +2260,6 @@ to which pass all the necessary setup objects created above.
 
 Below, we pass some useful `reproducible` options that control caching (`"reproducible.useCache"`)
 and where inputs should be downloaded to (`"reproducible.destinationPath"`).
-
 
 ``` r
 opts <- options(reproducible.useCache = TRUE,
@@ -2066,19 +2276,18 @@ mySim <- simInitAndSpades(times = times,
 ```
 
 <div class="figure">
-<img src="figures/Biomass_coreOutPlots1.png" alt="(ref:Biomass-core) automatically generates simulation visuals of species dynamics across the landscape in terms of total biomass, number of presences and age and productivity (above), as well as yearly plots of total biomass, productivity, mortality, reproduction and leading species in each pixel (below)." width="80%" /><img src="figures/Biomass_coreOutPlots2.png" alt="(ref:Biomass-core) automatically generates simulation visuals of species dynamics across the landscape in terms of total biomass, number of presences and age and productivity (above), as well as yearly plots of total biomass, productivity, mortality, reproduction and leading species in each pixel (below)." width="80%" />
-<p class="caption">(\#fig:fig-Biomass-coreOutPlots)(ref:Biomass-core) automatically generates simulation visuals of species dynamics across the landscape in terms of total biomass, number of presences and age and productivity (above), as well as yearly plots of total biomass, productivity, mortality, reproduction and leading species in each pixel (below).</p>
+
+<img src="figures/Biomass_coreOutPlots1.png" alt="Biomass_core automatically generates simulation visuals of species dynamics across the landscape in terms of total biomass, number of presences and age and productivity (above), as well as yearly plots of total biomass, productivity, mortality, reproduction and leading species in each pixel (below)." width="80%" /><img src="figures/Biomass_coreOutPlots2.png" alt="Biomass_core automatically generates simulation visuals of species dynamics across the landscape in terms of total biomass, number of presences and age and productivity (above), as well as yearly plots of total biomass, productivity, mortality, reproduction and leading species in each pixel (below)." width="80%" />
+<p class="caption"><span id="fig:fig-Biomass-coreOutPlots"></span>Figure 8: <em>Biomass_core</em> automatically generates simulation visuals of species dynamics across the landscape in terms of total biomass, number of presences and age and productivity (above), as well as yearly plots of total biomass, productivity, mortality, reproduction and leading species in each pixel (below).</p>
+
 </div>
 
-## Appendix {#appendix}
+## Appendix
 
-### Tables {#appendix-tables}
-
-\newpage
-\blandscape
+### Tables
 
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:tableLBSEtest1)Input order and processing order (as determined by LBSE) for the same community used to assess the impact of sequential calculation of the competition index, combined with a lack of explicit species ordering. The input order was the order of species in the initial communities table input file. The processing order was the order used in the simulation, which was obtained from `Landis-log.txt` when `CalibrateMode` was set to 'yes'. Species starting ages are also shown.</caption>
+<caption><span id="tab:tableLBSEtest1"></span>Table 9: Input order and processing order (as determined by LBSE) for the same community used to assess the impact of sequential calculation of the competition index, combined with a lack of explicit species ordering. The input order was the order of species in the initial communities table input file. The processing order was the order used in the simulation, which was obtained from `Landis-log.txt` when `CalibrateMode` was set to 'yes'. Species starting ages are also shown.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> Input order 1 </th>
@@ -2265,9 +2474,8 @@ mySim <- simInitAndSpades(times = times,
 </tbody>
 </table>
 
-
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:tableLBSEtest2)Input order and processing order (as determined by LBSE) for the same community used to assess the impact of setting the succession time step to 1, combined with a lack of explicit species ordering. The input order was the order of species in the initial communities table input file. The processing order was the order used in the simulation, which was obtained from `Landis-log.txt` when `CalibrateMode` was set to 'yes'. Species starting ages are also shown.</caption>
+<caption><span id="tab:tableLBSEtest2"></span>Table 10: Input order and processing order (as determined by LBSE) for the same community used to assess the impact of setting the succession time step to 1, combined with a lack of explicit species ordering. The input order was the order of species in the initial communities table input file. The processing order was the order used in the simulation, which was obtained from `Landis-log.txt` when `CalibrateMode` was set to 'yes'. Species starting ages are also shown.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> Input order 1 </th>
@@ -2454,11 +2662,8 @@ mySim <- simInitAndSpades(times = times,
 </tbody>
 </table>
 
-\elandscape
-
-
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:tableLBSEtest3)Randomly generated community combination no. 1 used in the recruitment comparison runs.</caption>
+<caption><span id="tab:tableLBSEtest3"></span>Table 11: Randomly generated community combination no. 1 used in the recruitment comparison runs.</caption>
  <thead>
   <tr>
    <th style="text-align:right;"> Community </th>
@@ -2817,9 +3022,8 @@ mySim <- simInitAndSpades(times = times,
 </tbody>
 </table>
 
-
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:tableLBSEtest4)Randomly generated community combination no. 2 used in the recruitment comparison runs.</caption>
+<caption><span id="tab:tableLBSEtest4"></span>Table 12: Randomly generated community combination no. 2 used in the recruitment comparison runs.</caption>
  <thead>
   <tr>
    <th style="text-align:right;"> Community </th>
@@ -3233,11 +3437,8 @@ mySim <- simInitAndSpades(times = times,
 </tbody>
 </table>
 
-\newpage
-\blandscape
-
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:tableLBSEtest5)Randomly generated community combination no. 3 used in the recruitment comparison runs.</caption>
+<caption><span id="tab:tableLBSEtest5"></span>Table 13: Randomly generated community combination no. 3 used in the recruitment comparison runs.</caption>
  <thead>
   <tr>
    <th style="text-align:right;"> Community </th>
@@ -3607,10 +3808,8 @@ mySim <- simInitAndSpades(times = times,
 </tbody>
 </table>
 
-\elandscape
-
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:tableLBSEtest6)Invariant species traits table used in comparison runs.</caption>
+<caption><span id="tab:tableLBSEtest6"></span>Table 14: Invariant species traits table used in comparison runs.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> Species </th>
@@ -3788,7 +3987,7 @@ mySim <- simInitAndSpades(times = times,
 </table>
 
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:tableLBSEtest7)Minimum relative biomass table used in comparison runs. X0-5 represent site shade classes from no-shade (0) to maximum shade (5). All ecolocations shared the same values.</caption>
+<caption><span id="tab:tableLBSEtest7"></span>Table 15: Minimum relative biomass table used in comparison runs. X0-5 represent site shade classes from no-shade (0) to maximum shade (5). All ecolocations shared the same values.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> Ecolocation </th>
@@ -3814,7 +4013,7 @@ mySim <- simInitAndSpades(times = times,
 </table>
 
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:tableLBSEtest8)Probability of germination for species shade tolerance and shade level combinations (called (ref:sufficient-light) table in LBSE and `sufficientLight` input `data.table` in LandR (ref:Biomass-core)) used in comparison runs.</caption>
+<caption><span id="tab:tableLBSEtest8"></span>Table 16: Probability of germination for species shade tolerance and shade level combinations (called <em>sufficient light</em> table in LBSE and `sufficientLight` input `data.table` in LandR <em>Biomass_core</em>) used in comparison runs.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> Shadetolerance </th>
@@ -3876,7 +4075,7 @@ mySim <- simInitAndSpades(times = times,
 </table>
 
 <table class="table" style="margin-left: auto; margin-right: auto;">
-<caption>(\#tab:tableLBSEtest9)Species ecolocation table used in comparison runs. `SEP` stands for species establishment probability, `maxB` for maximum biomass and `maxANPP` for maximum aboveground net primary productivity. Values were held constant throughout the simulation.</caption>
+<caption><span id="tab:tableLBSEtest9"></span>Table 17: Species ecolocation table used in comparison runs. `SEP` stands for species establishment probability, `maxB` for maximum biomass and `maxANPP` for maximum aboveground net primary productivity. Values were held constant throughout the simulation.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> Ecolocation </th>
@@ -4002,4 +4201,104 @@ mySim <- simInitAndSpades(times = times,
 </tbody>
 </table>
 
-## References {#refs}
+## References
+
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+
+<div id="ref-BurtonCumming1995" class="csl-entry">
+
+Burton, P.J. & Cumming, S.G. (1995). Potential effects of climatic change on some western canadian forests, based on phenological enhancements to a patch model of forest succession. *Water, Air and Soil Pollution*, 82, 401–414.
+
+</div>
+
+<div id="ref-ChubatyMcIntire2019" class="csl-entry">
+
+Chubaty, A.M. & McIntire, E.J.B. (2019). *[SpaDES: Develop and run spatially explicit discrete event simulation models](https://CRAN.R-project.org/package=SpaDES)*.
+
+</div>
+
+<div id="ref-Guindon2024" class="csl-entry">
+
+Guindon, L., Manka, F., Correia, D.L.P., Villemaire, P., Smiley, B., Bernier, P., *et al.* (2024). [A new approach for spatializing the Canadian National Forest Inventory (SCANFI) using Landsat dense time series](https://doi.org/10.1139/cjfr-2023-0118). *Canadian Journal of Forest Research*, 54, 793–815.
+
+</div>
+
+<div id="ref-Guindon2023" class="csl-entry">
+
+Guindon, L., Villemaire, P., Correia, D.L.P., Manka, F., Lacarte, S. & Smiley, B. (2023). [SCANFI: The Spatialized CAnadian National Forest Inventory data product](https://doi.org/10.23687/18E6A919-53FD-41CE-B4E2-44A9707C52DC).
+
+</div>
+
+<div id="ref-McIntireChubaty2020" class="csl-entry">
+
+McIntire, E.J.B. & Chubaty, A.M. (2020). *[Reproducible: A set of tools that enhance reproducibility beyond package management](https://reproducible.predictiveecology.org, https://github.com/PredictiveEcology/reproducible)*.
+
+</div>
+
+<div id="ref-SchellerDomingo2011" class="csl-entry">
+
+Scheller, R.M. & Domingo, J.B. (2011). *LANDIS-II model v6.0 – user guide*.
+
+</div>
+
+<div id="ref-SchellerDomingo2012" class="csl-entry">
+
+Scheller, R.M. & Domingo, J.B. (2012). *LANDIS-II model v6.0 – conceptual description*.
+
+</div>
+
+<div id="ref-SchellerMiranda2015" class="csl-entry">
+
+Scheller, R.M. & Miranda, B.R. (2015). *LANDIS-II biomass succession v3.2 extension – user guide*.
+
+</div>
+
+<div id="ref-SchellerMladenoff2004" class="csl-entry">
+
+Scheller, R.M. & Mladenoff, D.J. (2004). [A forest growth and biomass module for a landscape simulation model, LANDIS: Design, validation, and application](https://doi.org/10.1016/j.ecolmodel.2004.01.022). *Ecological Modelling*, 180, 211–229.
+
+</div>
+
+<div id="ref-SturtevantEtAl2018" class="csl-entry">
+
+Sturtevant, B.R., Miranda, B.R., Scheller, R.M. & Shinneman, D. (2018). *LANDIS-II dynamic fire system extension v3.0 – user guide*.
+
+</div>
+
+<div id="ref-Wickham2011" class="csl-entry">
+
+Wickham, H. (2011). [Testthat: Get started with testing](https://doi.org/10.32614/RJ-2011-002). *The R Journal*, 3, 5.
+
+</div>
+
+<div id="ref-YangEtAl2011" class="csl-entry">
+
+Yang, J., He, H.S., Shifley, S.R., Thompson, F.R. & Zhang, Y. (2011). [An innovative computer design for modeling forest landscape change in very large spatial extents with fine resolutions](https://doi.org/10.1016/j.ecolmodel.2011.04.032). *Ecological Modelling*, 222, 2623–2630.
+
+</div>
+
+</div>
+
+[^1]: in LBSE the initialisation consists in "iterat\[ing\] the
+    number of time steps equal to the maximum cohort age for each site",
+    beginning at 0 minus *t* (*t =* oldest cohort age) and adding cohorts at the
+    appropriate time until the initial simulation time is reached (0)
+    ([Scheller & Miranda 2015](#ref-SchellerMiranda2015)).
+
+[^2]: usually, default inputs are made when running the
+    `.inputObjects` function (inside the module R script) during the `simInit`
+    call and in the `init` event during the `spades` call -- see
+    `?SpaDES.core::events` and `SpaDES.core::simInit`
+
+[^3]: in `SpaDES` lingo parameters are "small" objects, such as an
+    integer or boolean, that can be controlled via the `parameters` argument in
+    `simInit`.
+
+[^4]: <https://github.com/ianmseddy/LandR.CS>
+
+[^5]: see `?SpaDES.core::outputs`
+
+[^6]: `simInit` is a `SpaDES` function that initialises the
+    execution of one or more modules by parsing and checking their code and
+    executing the `.inputObjects` function(s), where the developer provides
+    mechanisms to satisfy each module's expected inputs with default values.
