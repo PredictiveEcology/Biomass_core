@@ -95,6 +95,6 @@ test_that("plotVegTransitions() draws the \"_NA_\" stratum kept by na.rm = FALSE
   strata <- unique(unlist(lapply(built$data, function(d) as.character(d$stratum))))
   expect_true("_NA_" %in% strata)
   f <- file.path(tmp, "transitions.png")
-  suppressWarnings(ggplot2::ggsave(f, ggs[["mySA"]], width = 6, height = 4))
+  suppressWarnings(ggplot2::ggsave(f, ggs[["mySA"]], width = 6, height = 4, device = ragg::agg_png))
   expect_true(file.exists(f))
 })

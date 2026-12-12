@@ -14,16 +14,16 @@ defineModule(sim, list(
     person("Jean", "Marchal", email = "jean.d.marchal@gmail.com", role = "ctb")
   ),
   childModules = character(0),
-  version = list(Biomass_core = numeric_version("2.1.0.9005")),
+  version = list(Biomass_core = numeric_version("2.1.0.9006")),
   timeframe = as.POSIXlt(c(NA, NA)),
   timeunit = "year",
   citation = list("citation.bib"),
   documentation = list("README.md", "Biomass_core.Rmd"),
   loadOrder = list(after = c("Biomass_speciesParameters")),
   reqdPkgs = list("arrow", "assertthat", "cli", "compiler", "curl", "data.table",
-                  "dplyr", "fpCompare", "ggalluvial", "ggplot2", "ggrepel", "grid", "httr", "lme4",
-                  "parallel", "purrr", "quickPlot (>= 1.0.2.9003)", "Rcpp",
-                  "R.utils", "Require", "scales", "terra", "tidyr", "tidyterra", "viridis",
+                  "dplyr", "fpCompare", "ggalluvial", "ggplot2", "ggrepel", "googledrive", "grid",
+                  "httr", "httr2", "lme4", "parallel", "purrr", "quickPlot (>= 1.0.2.9003)", "ragg",
+                  "Rcpp", "R.utils", "Require", "scales", "terra", "tidyr", "tidyterra", "viridis",
                   "reproducible (>= 2.1.0)",
                   "SpaDES.core (>= 2.1.4)", "SpaDES.tools (>= 1.0.0.9001)",
                   "ianmseddy/LandR.CS@development (>= 2.0.0.9002)",
@@ -686,7 +686,8 @@ doEvent.Biomass_core <- function(sim, eventTime, eventType, debug = FALSE) {
           file.path(figurePath(sim), paste0("transition_vegTypeMap_", i, ".png")),
           transition_ggs[[i]],
           width = 12,
-          height = 6
+          height = 6,
+          device = ragg::agg_png
         )
       })
 
@@ -2663,12 +2664,13 @@ CohortAgeReclassification <- function(sim) {
   ## already (rather than potentially being supplied by a downstream module)
   ## the function checks whether the tables exist internally.
   sppOuts <- sppHarmonize(
-    sim$sppEquiv,
-    sim$sppNameVector,
-    P(sim)$sppEquivCol,
-    sim$sppColorVect,
-    P(sim)$vegLeadingProportion,
-    sim$studyArea
+    sppEquiv = sim$sppEquiv,
+    sppNameVector = sim$sppNameVector,
+    sppEquivCol = P(sim)$sppEquivCol,
+    sppColorVect = sim$sppColorVect,
+    vegLeadingProportion = P(sim)$vegLeadingProportion,
+    studyArea = sim$studyArea,
+    dPath = dPath
   )
 
   ## the following may, or may not change inputs
