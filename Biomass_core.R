@@ -20,7 +20,7 @@ defineModule(sim, list(
   citation = list("citation.bib"),
   documentation = list("README.md", "Biomass_core.Rmd"),
   loadOrder = list(after = c("Biomass_speciesParameters")),
-  reqdPkgs = c(list("arrow", "assertthat", "cli", "compiler", "curl", "data.table",
+  reqdPkgs = list("arrow", "assertthat", "cli", "compiler", "curl", "data.table",
                   "dplyr", "fpCompare", "ggalluvial", "ggplot2", "ggrepel", "googledrive", "grid",
                   "httr", "httr2", "lme4", "parallel", "purrr", "quickPlot (>= 1.0.2.9003)", "ragg",
                   "Rcpp", "R.utils", "Require", "scales", "terra", "tidyr", "tidyterra", "viridis",
@@ -28,9 +28,9 @@ defineModule(sim, list(
                   "SpaDES.core (>= 2.1.4)", "SpaDES.tools (>= 1.0.0.9001)",
                   "ianmseddy/LandR.CS@development (>= 2.0.0.9002)",
                   "PredictiveEcology/pemisc@development",
-                  "PredictiveEcology/LandR@development (>= 1.2.0.9053)"),
-               ## for the R squared statsModel() reports; MuMIn needs R >= 4.4, and without it LandR skips the R squared
-               if (getRversion() >= "4.4.0") "MuMIn"),
+                  "PredictiveEcology/LandR@development (>= 1.2.0.9053)",
+                  ## for the R squared statsModel() reports; MuMIn needs R >= 4.4, and without it LandR skips the R squared
+                  if (getRversion() >= "4.4.0") "MuMIn"),
   parameters = rbind(
     defineParameter("calcSummaryBGM", "character", "end", NA, NA,
                     desc = paste("A character vector describing when to calculate the summary of biomass, growth and mortality",
