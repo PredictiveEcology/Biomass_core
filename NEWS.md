@@ -2,6 +2,7 @@ Known issues: <https://github.com/PredictiveEcology/Biomass_core/issues>
 
 # Biomass_core (development version)
 
+* MuMIn is a required package on R >= 4.4, for the R squared `LandR::statsModel()` reports. LandR is making MuMIn optional (PredictiveEcology/LandR#310) because MuMIn needs R >= 4.4; on older R the module runs and the R squared is `NA`.
 * The vegetation-transition figures (`transition_vegTypeMap_*.png`) are written with `ragg::agg_png()`, named explicitly. `ggsave()` already used `ragg` whenever it was installed, since ggplot2 prefers it over the slower cairo or Xlib `png()` device; naming it means a missing `ragg` now fails instead of quietly falling back. Adds `ragg` to `reqdPkgs`.
 * The README shows the module's events, the objects each reads and writes, and a figure per event, generated from the code (needs SpaDES.core 3.2.1.9068 or later; older versions leave them out).
 * Three optional, off-by-default ways to reduce cohort numbers in long runs; with the defaults (`NA`) nothing changes. Each is one parameter, a vector: the first value is what triggers the behaviour and the others tune it. All options change results; test results will be posted in a comment on the pull request.
