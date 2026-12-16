@@ -32,6 +32,11 @@ defineModule(sim, list(
                   ## for the R squared statsModel() reports; MuMIn needs R >= 4.4, and without it LandR skips the R squared
                   if (getRversion() >= "4.4.0") "MuMIn"),
   parameters = rbind(
+    defineParameter(".studyAreaExpectsBuffer", "numeric", 5000, 0, NA,
+                      "Metres that seed dispersal reaches beyond the area results are wanted for: the largest ",
+                      "maximum seed dispersal distance (`seeddistance_max`) in the default species traits ",
+                      "table, 5000 m (aspen, paper birch, balsam poplar). Read by SpaDES.core::simInit() to ",
+                      "buffer studyAreaReporting into studyArea; set by the module; a user may change it."),
     defineParameter("calcSummaryBGM", "character", "end", NA, NA,
                     desc = paste("A character vector describing when to calculate the summary of biomass, growth and mortality",
                                  "Currently any combination of 5 options is possible:",
