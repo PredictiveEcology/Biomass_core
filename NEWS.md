@@ -2,6 +2,7 @@ Known issues: <https://github.com/PredictiveEcology/Biomass_core/issues>
 
 # Biomass_core (development version)
 
+* The by-species summary charts (total, average and relative biomass, biomass-weighted age, total and average aNPP, oldest cohorts) kept their colours and legend only with `sppEquivPlotCol = "LandR"`; with another value (e.g. `"EN_generic_full"`) they were all grey with no legend, because the plotted data held species codes while the colours were named with the full names. The charts now use the `sppEquivPlotCol` names (new `speciesPlotNames()`); `sim$summaryBySpecies` is unchanged and the default output is the same.
 * MuMIn is a required package on R >= 4.4, for the R squared `LandR::statsModel()` reports. LandR is making MuMIn optional (PredictiveEcology/LandR#310) because MuMIn needs R >= 4.4; on older R the module runs and the R squared is `NA`.
 * The vegetation-transition figures (`transition_vegTypeMap_*.png`) are written with `ragg::agg_png()`, named explicitly. `ggsave()` already used `ragg` whenever it was installed, since ggplot2 prefers it over the slower cairo or Xlib `png()` device; naming it means a missing `ragg` now fails instead of quietly falling back. Adds `ragg` to `reqdPkgs`.
 * The README shows the module's events, the objects each reads and writes, and a figure per event, generated from the code (needs SpaDES.core 3.2.1.9068 or later; older versions leave them out).

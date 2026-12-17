@@ -14,7 +14,7 @@ defineModule(sim, list(
     person("Jean", "Marchal", email = "jean.d.marchal@gmail.com", role = "ctb")
   ),
   childModules = character(0),
-  version = list(Biomass_core = numeric_version("2.1.0.9005")),
+  version = list(Biomass_core = numeric_version("2.1.0.9006")),
   timeframe = as.POSIXlt(c(NA, NA)),
   timeunit = "year",
   citation = list("citation.bib"),
@@ -2093,8 +2093,8 @@ plotSummaryBySpecies <- compiler::cmpfun(function(sim) {
   }
 
   if (length(unique(summaryBySpecies1$year)) > 1) {
-    df <- sim$species[, list(speciesCode, species)][summaryBySpecies, on = "speciesCode"]
-    df$species <- equivalentName(df$species, mod$sppEquiv, P(sim)$sppEquivPlotCol)
+    ## `df` is a copy of summaryBySpecies with `species` holding the names used in `cols2`
+    df <- speciesPlotNames(summaryBySpecies, sim$species, mod$sppEquiv, P(sim)$sppEquivPlotCol)
 
     colorIDs <- match(df$species, colours)
     df$cols <- sim$sppColorVect[colorIDs]
@@ -2125,15 +2125,15 @@ plotSummaryBySpecies <- compiler::cmpfun(function(sim) {
 
     ## biomass by species
     maxNpixels <- length(sim$activePixelIndexReporting)
-    AverageBiomassBySpecies <- summaryBySpecies[, .(
-      speciesCode,
+    AverageBiomassBySpecies <- df[, .(
+      species,
       year,
       BiomassBySpecies,
       overstoryBiomass
     )]
     AverageBiomassBySpecies <- AverageBiomassBySpecies[,
       list(
-        speciesCode,
+        species,
         year,
         BiomassBySpecies = BiomassBySpecies,
         AverageBiomassBySpecies = BiomassBySpecies / (maxNpixels * 100), #converting to Mg/ha
@@ -2142,7 +2142,7 @@ plotSummaryBySpecies <- compiler::cmpfun(function(sim) {
     ] #converting to Mg/ha
     AverageBiomassBySpecies <- AverageBiomassBySpecies[,
       list(
-        speciesCode,
+        species,
         year,
         TotalBiomassBySpecies = (BiomassBySpecies * (prod(res(sim$rasterToMatch)))) / 1000000, #calculating total B and converting to t
         AverageBiomassBySpecies,
@@ -2157,7 +2157,7 @@ plotSummaryBySpecies <- compiler::cmpfun(function(sim) {
       types = mod$plotTypes,
       ggsaveArgs = list(width = 7, height = 5, units = "in", dpi = 300),
       y = "TotalBiomassBySpecies",
-      species = "speciesCode",
+      species = "species",
       cols = cols2,
       ylab = "Biomass (t)",
       plotTitle = paste0("Total biomass by species\nacross ", studyAreaName),
@@ -2171,7 +2171,7 @@ plotSummaryBySpecies <- compiler::cmpfun(function(sim) {
       types = mod$plotTypes,
       ggsaveArgs = list(width = 7, height = 5, units = "in", dpi = 300),
       y = "AverageBiomassBySpecies",
-      species = "speciesCode",
+      species = "species",
       cols = cols2,
       ylab = "Biomass (Mg/ha)",
       plotTitle = paste0("Average biomass by species"),
@@ -2187,7 +2187,7 @@ plotSummaryBySpecies <- compiler::cmpfun(function(sim) {
       types = mod$plotTypes,
       ggsaveArgs = list(width = 7, height = 5, units = "in", dpi = 300),
       y = "RelativeBiomassBySpecies",
-      species = "speciesCode",
+      species = "species",
       cols = cols2,
       ylab = "Relative Biomass by Species",
       plotTitle = paste0("Relative biomass"),
@@ -2228,7 +2228,7 @@ plotSummaryBySpecies <- compiler::cmpfun(function(sim) {
       types = mod$plotTypes,
       ggsaveArgs = list(width = 7, height = 5, units = "in", dpi = 300),
       y = "AgeBySppWeighted",
-      species = "speciesCode",
+      species = "species",
       cols = cols2,
       ylab = "Age",
       plotTitle = paste0("Average biomass-weighted species age"),
@@ -2245,7 +2245,7 @@ plotSummaryBySpecies <- compiler::cmpfun(function(sim) {
         types = mod$plotTypes,
         ggsaveArgs = list(width = 7, height = 5, units = "in", dpi = 300),
         y = "overstoryBiomass",
-        species = "speciesCode",
+        species = "species",
         cols = cols2,
         ylab = "Overstory Biomass (Mg/ha)",
         plotTitle = "Overstory biomass by species",
@@ -2260,7 +2260,7 @@ plotSummaryBySpecies <- compiler::cmpfun(function(sim) {
         types = mod$plotTypes,
         ggsaveArgs = list(width = 7, height = 5, units = "in", dpi = 300),
         y = "OldestCohortBySpp",
-        species = "speciesCode",
+        species = "species",
         cols = cols2,
         ylab = "Age",
         plotTitle = paste("Oldest cohort age"),
@@ -2269,10 +2269,10 @@ plotSummaryBySpecies <- compiler::cmpfun(function(sim) {
     }
     ## aNPP by species
     #####NOTE HERE: rasterToMatch may not correspond to activePixelIndexReporting
-    aNPPBySpecies <- summaryBySpecies[, .(speciesCode, year, aNPPBySpecies)]
+    aNPPBySpecies <- df[, .(species, year, aNPPBySpecies)]
     aNPPBySpecies <- aNPPBySpecies[,
       list(
-        speciesCode,
+        species,
         year,
         aNPPBySpecies = aNPPBySpecies,
         AverageaNPPBySpecies = aNPPBySpecies / (maxNpixels * 100)
@@ -2280,7 +2280,7 @@ plotSummaryBySpecies <- compiler::cmpfun(function(sim) {
     ] #converting to Mg/ha
     aNPPBySpecies <- aNPPBySpecies[,
       list(
-        speciesCode,
+        species,
         year,
         aNPPBySpecies = (aNPPBySpecies * (prod(res(sim$rasterToMatch)))) / 1000000, #calculating total aNNP and converting to t
         AverageaNPPBySpecies = AverageaNPPBySpecies
@@ -2294,7 +2294,7 @@ plotSummaryBySpecies <- compiler::cmpfun(function(sim) {
       types = mod$plotTypes,
       ggsaveArgs = list(width = 7, height = 5, units = "in", dpi = 300),
       y = "aNPPBySpecies",
-      species = "speciesCode",
+      species = "species",
       cols = cols2,
       ylab = "Total aNPP (Mg/year)",
       plotTitle = paste0("Total aNPP by species\n", "across ", studyAreaName),
@@ -2309,7 +2309,7 @@ plotSummaryBySpecies <- compiler::cmpfun(function(sim) {
       types = mod$plotTypes,
       ggsaveArgs = list(width = 7, height = 5, units = "in", dpi = 300),
       y = "AverageaNPPBySpecies",
-      species = "speciesCode",
+      species = "species",
       cols = cols2,
       ylab = "Average aNPP (Mg/ha/year)",
       plotTitle = paste0("Average  aNPP by species\n", "across ", studyAreaName),
