@@ -158,3 +158,21 @@ vegTransitionsByZone <- function(vtm, studyAreaReporting, field, studyAreaName, 
   LandR::vegTransitions(vtm = vtm, zones = zones, field = field, times = times,
                         na.rm = na.rm, dest = dest)
 }
+
+#' Species names to plot in the by-species summary charts
+#'
+#' Adds a `species` column holding the names in `sppEquivPlotCol`, the same names that
+#' name the colour vector given to the plot functions. `summaryBySpecies` is not modified.
+#'
+#' @param summaryBySpecies a `data.table` with a `speciesCode` column
+#' @param species the `species` table, with `speciesCode` and `species` columns
+#' @param sppEquiv the species equivalencies table
+#' @param sppEquivPlotCol the column of `sppEquiv` with the names to plot
+#'
+#' @return `summaryBySpecies` with a `species` column
+#' @export
+speciesPlotNames <- function(summaryBySpecies, species, sppEquiv, sppEquivPlotCol) {
+  df <- species[, list(speciesCode, species)][summaryBySpecies, on = "speciesCode"]
+  df$species <- equivalentName(df$species, sppEquiv, sppEquivPlotCol)
+  df
+}
